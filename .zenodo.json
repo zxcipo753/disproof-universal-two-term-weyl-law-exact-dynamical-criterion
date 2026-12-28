@@ -1,0 +1,35 @@
+{
+  "title": "Counterexamples in every dimension and an exact dynamical criterion for two-term Weyl laws in Riemannian billiards",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "In every dimension d ≥ 2, a connected real-analytic Riemannian billiard with sign-changing sectional curvature violates both the Dirichlet and the Neumann two-term Weyl laws. An open family returns after two transverse reflections and a positive-measure set of rays is nonperiodic. For any individual smooth metric, either two-term law holds if and only if the Fourier transform of the distribution of primitive periods tends to zero at infinity. The distribution uses Liouville measure on regular periodic states in the interior unit cosphere, including closed geodesics that miss the boundary. Two smooth strictly convex balls have the same positive-measure periodic collision set up to null sets and atomless primitive-period distributions. Both laws hold on one ball and fail on the other, where both spectra concentrate in common shrinking frequency windows.",
+  "keywords": [
+    "Riemannian billiards",
+    "two-term Weyl law",
+    "Dirichlet and Neumann eigenvalues",
+    "periodic trajectories",
+    "Rajchman measures",
+    "spectral clusters"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/disproof-universal-two-term-weyl-law-exact-dynamical-criterion",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

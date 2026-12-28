@@ -1,0 +1,1557 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.22in,textheight=9.08in,
+  top=0.98in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,fancyhdr,tikz}
+\usepackage[hidelinks,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Counterexamples in every dimension and an exact dynamical criterion for two-term Weyl laws in Riemannian billiards},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Spectral asymptotics of the Dirichlet and Neumann Laplacians},
+ pdfkeywords={Riemannian billiards, Weyl law, primitive periods, Rajchman measures}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Qian Peng and Peiwei Wu}
+\fancyhead[CO]{\small\scshape Two-term Weyl laws in Riemannian billiards}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\title{Counterexamples in every dimension and an exact\\
+dynamical criterion for two-term Weyl laws\\
+in Riemannian billiards}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In every dimension $d\ge2$ we construct a connected real-analytic
+Riemannian billiard of sign-changing sectional curvature on which both
+the Dirichlet and the Neumann two-term Weyl laws fail. An open family
+returns after two transverse reflections, while the nonperiodic states
+have positive Liouville measure. Thus excluding globally Zoll billiards
+does not restore either law. For an individual smooth metric we prove
+that each law holds if and only if
+\[
+ \lim_{R\to+\infty}\int_{\Per} e^{iR L(z)}\dd\nu(z)=0,
+\]
+where $\Per$ is the regular periodic set in the interior unit cosphere,
+$L$ is the primitive return time and $\nu$ is Liouville measure.
+Summing all repetitions removes the reflection and Maslov phases.
+Two smooth strictly convex balls illustrate the distinction between
+Fourier decay and absence of atoms. Their periodic collision sets agree
+up to null sets and have positive measure, yet only one ball satisfies
+the two laws.
+\end{abstract}
+
+\section{The second term and primitive periods}\label{sec:intro}
+
+Can periodic rays destroy the boundary term in the eigenvalue count
+even when a positive fraction of rays never close? If so, what
+property of the periodic rays decides whether the term survives?
+We answer the first question affirmatively even for real-analytic
+billiards. For the second, we record the first return to the same
+position \emph{and} direction, weighting each orbit by the time
+spent on it.
+
+Let $(M,g)$ be a compact smooth Riemannian manifold of dimension
+$d\ge2$ with smooth boundary. For $B=D$ or $N$ let $H_B=\sqrt{-\Delta_B}$,
+where $\Delta=\operatorname{div}\nabla$ and the boundary condition
+is Dirichlet or Neumann, respectively. Write $N_B(R)$ for the number
+of eigenfrequencies of $H_B$ at most $R$, with multiplicity. Set
+\[
+ k=d-1,\qquad c_j=\frac{\omega_j}{(2\pi)^j},\qquad
+ A=c_d|M|,\qquad b_B=\epsilon_B\,\frac{c_k}{4}|\partial M|,
+\]
+where $\omega_j$ is the Euclidean unit ball volume in dimension $j$
+and $\epsilon_D=-1$, $\epsilon_N=1$. The ordinary two-term law is
+\begin{equation}\label{law}
+ N_B(R)=AR^d+b_BR^k+o(R^k)\qquad(R\to+\infty).
+\end{equation}
+In the energy variable $E$ one substitutes $R=\sqrt E$.
+
+Give $X=S^*M^\circ$ the Liouville measure $\nu$ determined by
+$\dif x\dd\xi=r^{d-1}\dd r\dd\nu$, $r=|\xi|_g$. The flow of $r$ has
+unit speed. A regular ray has finitely many wall contacts on each
+bounded time interval, all transverse, with specular reflection.
+Let $\Per\subset X$ consist of the regular periodic states, including
+those on closed geodesics that miss the wall. Write $L(z)$ for the
+least positive phase-space return time of $z\in\Per$.
+
+\begin{theorem}[Non-Zoll counterexamples]\label{thm:example}
+In every dimension $d\ge2$ there is a compact connected real-analytic
+Riemannian billiard with two disjoint analytic boundary components
+and sectional curvature of both signs for which neither count
+satisfies \eqref{law}, even with $b_B$ replaced by any constant.
+An open set of states returns in time $2\pi$ after two transverse
+reflections. The regular nonperiodic set has positive Liouville measure.
+A free leg of a ray in the open family contains two conjugate points
+strictly between impacts.
+\end{theorem}
+
+A finite measure is called \emph{Rajchman} if its Fourier transform
+tends to zero at infinity. Define the positive primitive-period measure
+\begin{equation}\label{mu}
+ \mu=L_*(\nu|_{\Per}).
+\end{equation}
+
+\begin{theorem}[Individual metrics]\label{thm:test}
+For every smooth $(M,g)$ as above, with no convexity or nontrapping
+assumption, the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item[\textup{(i)}] The Dirichlet count satisfies \eqref{law}.
+\item[\textup{(ii)}] The Neumann count satisfies \eqref{law}.
+\item[\textup{(iii)}] The measure $\mu$ is Rajchman, or equivalently
+\begin{equation}\label{criterion}
+ \lim_{R\to+\infty}\int_\Per e^{iRL(z)}\dd\nu(z)=0.
+\end{equation}
+\end{enumerate}
+If either count admits any constant second coefficient with
+remainder $o(R^k)$, that coefficient is $b_B$ and all three
+conditions hold.
+\end{theorem}
+
+Ivrii's nonperiodicity hypothesis is $\mu=0$. For analytic data the
+only alternative is that $\mu$ has an atom, as we show in
+Corollary~\ref{cor:analytic}. In the smooth category the measure can
+be continuous, even though it is always carried by a set of Hausdorff
+dimension zero. Both outcomes of \eqref{criterion} are then possible.
+
+\begin{theorem}[Atomless periods]\label{thm:balls}
+In every dimension $d\ge2$ there are two smooth metrics on the unit ball,
+Euclidean in the same boundary collar, with strictly convex boundary,
+no trapped interior geodesics and radial sectional curvature of both
+signs. Their periodic sets on the outgoing collision section agree up
+to flux-null sets and have positive flux. For each metric every fixed
+positive time has a null fixed set and the periodic set has empty
+interior.
+
+Both laws hold for one metric. For the other, both fail and there are
+$c>0$, $R_j\to\infty$ and $\eta_j\downarrow0$ such that, simultaneously
+for $B=D,N$,
+\begin{equation}\label{windows}
+ \#\{\lambda\in\operatorname{Spec} H_B:|\lambda-R_j|<\eta_j\}
+ \ \ge\ cR_j^{d-1},
+\end{equation}
+with multiplicities counted.
+\end{theorem}
+
+\subsection{Antecedents and scope}
+
+Duistermaat and Guillemin \cite{DG} related periodic bicharacteristics
+to the sharp Weyl remainder on closed manifolds. For smooth boundaries
+Ivrii \cite{Iv} proved the scalar two-term law under a measure-zero
+hypothesis. Safarov's two-sided asymptotics
+\cite[Theorem~1.2, (1.7) and \S5]{Saf} incorporate an oscillating
+correction from absolutely periodic states, with their periods and
+phases. See also Safarov and Vassiliev \cite{SV}. A family with a
+common period and phase produces synchronized jumps in that
+correction. For a varying period, the problem is to decide whether
+the oscillation disappears. Several primitive times can contribute
+at the same repeated time, and the corresponding coefficients can
+have opposite signs.
+
+There are classical examples of the geometric obstruction. Ivrii
+\cite[Example~8.3.9]{IvBook} describes reflection cells of rotational
+Zoll manifolds. Novitskii and Safarov
+\cite[Theorem~4.8 and \S6]{NS} fold a surface with a round belt
+to obtain both periodic and nonperiodic sets of positive measure in
+a nonquasianalytic class. The cubic profile with a smaller coefficient occurs in
+Kiyohara, Sabau and Shibuya \cite[\S6.2]{KSS}. Earlier examples of
+the authors include analytic negatively curved surfaces with
+coexisting dynamics \cite[Theorem~1]{PW}, globally periodic
+meridional halves and smooth strictly convex balls with spectral
+clusters \cite[Theorems~A and B]{WP}, and examples under separate
+curvature bounds \cite[Theorem~B]{Bounds}. The point of
+Theorem~\ref{thm:example} is the simultaneous imposition of
+analyticity, curvature of both signs, a reflected return patch and
+positive nonperiodic measure in every dimension. The conclusion
+concerns unrestricted Riemannian metrics. It leaves the Euclidean
+billiard question separate.
+
+A closely related Fourier test and a pair of atomless examples occur
+in the authors' work on planar semiclassical magnetic billiards
+\cite[Theorems~4 and 5]{Mag}. There the variable is the primitive
+action at fixed energy. Here the homogeneous scalar flow gives the
+positive geometric period in all dimensions. We give the measure
+argument in full, separating off the parts singular to every
+Rajchman measure, and realize both behaviors directly by Riemannian
+metrics. The comparisons with these earlier examples play no role
+as hypotheses in the proofs.
+
+\subsection{How the criterion is proved}
+
+The geometry of Theorem~\ref{thm:example} is in
+Section~\ref{sec:analytic}. An obstacle placed far from a returning
+belt leaves the belt unchanged and supplies the nonperiodic states.
+For the spectral assertion we first calibrate short-time traces by
+finite propagation and the classical nonperiodic theorem
+(Section~\ref{sec:short}). We then calculate the leading trace in a
+translated frequency band. The reduction in time and one momentum
+variable has precedents in Petkov and Popov
+\cite[Theorems~1.4 and 5.1]{PP} for semiclassical Schr\"odinger
+operators and in Jakobson, Safarov and Strohmaier
+\cite[Theorem~6.2 and Appendix~C]{JSS} for averaged Fourier integral
+operator traces. Section~\ref{sec:trace} keeps the full ambient
+measure of the return set and controls the omitted states by a
+positive band estimate.
+
+The trace still carries a factor $\gamma^m$ at the $m$th return.
+For instance, equally weighted eighth roots of unity cancel through
+the first seven repetitions. In Section~\ref{sec:remove} two limits
+of the same Laplace transform rule out cancellation at \emph{all}
+repetitions. Sections~\ref{sec:ball} and~\ref{sec:digits} then
+construct the two balls by prescribing the angular advance on the
+gaps of a Cantor set. The localized perturbation argument used at
+short times is proved in Appendix~\ref{sec:perturb}, including a
+simultaneous version for finite-dimensional families.
+
+\section{Regular rays and the fixed sets of returns}\label{sec:regular}
+
+\subsection{Null exceptional sets and a uniform period bound}
+
+Identify covectors and velocities by $g$. A geodesic tangent to the
+wall is specified locally by a point of $S\partial M$ and a time,
+giving at most $2d-2$ parameters in dimension $2d-1$. Use a smooth
+extension across the wall, bounded time intervals and countably many
+coordinate patches. Pulling back through any finite list of earlier
+transverse reflections preserves nullity by local invertibility.
+The same conclusion holds on transverse sections by taking flow
+boxes of the saturated exceptional set.
+
+For clarity, finite-time accumulation of transverse hits can also
+be discarded. With $n$ the outward normal and $v$ the outgoing
+velocity into the table, the collision section carries the finite flux
+\begin{equation}\label{flux}
+ \dif\lambda_\partial=|\langle v,n\rangle|\dd S\dd S_v .
+\end{equation}
+The partial next-hit map is injective and preserves this measure,
+by invariance in a flow box and equality of the absolute normal speeds.
+On the set of points with infinitely many regular successors it maps
+into that set and its image has full relative measure. Apply recurrence
+there to each set where the next flight lasts at least $1/j$. Almost
+every point in their union visits one such set infinitely often, so
+the sum of the flight times diverges. Reversal handles earlier hits.
+Suspending the section by flight time gives the assertion in $X$.
+Thus regular states have full measure, with no finite-order tangency
+condition on the boundary.
+
+There is an $\ell>0$ such that every positive regular period is at
+least $\ell$. Around an interior point use the coordinate distance
+squared to the center. Around a boundary point use boundary normal
+coordinates $(y,u)$ centered there and put $q=|y|^2+u^2$. In both
+cases the Hessian is positive definite on a small patch. In the
+second case $\partial_nq=0$ at the wall, so the derivative of $q$
+along a ray is continuous through a hit. It is strictly increasing
+between hits. No periodic ray can stay in the patch. Take a finite
+cover and use its Lebesgue number for the intrinsic distance, since
+a unit-speed circuit of length $t$ has diameter at most $t$.
+
+\subsection{From section returns to fixed-time maps}
+
+Take a countable collection of interior sections transverse to the
+flow, for example lifts of coordinate slices at rational levels with
+the crossing velocity component nonzero. Their short flow boxes
+cover $X$. Let $P$ be a branch returning to the same section in
+positive time $\tau$. We allow zero reflections. Transversality at
+the impacts and terminal crossing gives smooth dependence on the
+input and on any smooth parameters. Working in the joint space of
+section point and time gives a countable collection of branches
+covering all regular returns. Section measure in a flow box has a
+smooth positive density and becomes Liouville measure after
+multiplication by flow time.
+
+Fixed sets of these branches and their flow boxes give measurability
+of $\Per$ and, by infimizing their positive return times, of $L$.
+Equivalently, for each branch one can restrict to closed coordinate
+boxes and project compact pieces of the fixed graph. Uniqueness and
+reversal give a group of return times, discrete by the lower bound,
+so the positive ones are precisely $mL$, $m=1,2,\ldots$.
+
+Let $\alpha=\xi\cdot\dif x$ on the unit cosphere and use the same
+letter for its pullback to a section. The form $\dif\alpha$ is
+symplectic on the section. First variation along the legs gives
+\begin{equation}\label{first}
+ \dif\tau=P^*\alpha-\alpha.
+\end{equation}
+At a moving impact the endpoint terms cancel because the two
+tangential covectors agree.
+
+\begin{lemma}\label{lem:flat}
+At almost every regular periodic state, the homogeneous fixed-time
+map at each return has the same Taylor series as the identity.
+The measure $\mu$ is carried by a countable union of compact sets of
+Hausdorff dimension zero.
+\end{lemma}
+
+\begin{proof}
+At a density point of $\{z:Pz=z\}$ all derivatives of $P-\id$
+vanish. Indeed a first nonzero homogeneous term in any component
+would exclude a cone of fixed positive relative volume at small
+scales. By \eqref{first} every positive-order derivative of $\tau$
+also vanishes there. In local flow coordinates the fixed-time map
+at $t=\tau(z_0)$ is
+\[
+ (z,s)\longmapsto (Pz,s+t-\tau(z)).
+\]
+In particular there is no shear in the flow direction at the density
+point $z_0$. The homogeneous lift leaves $r$ unchanged and the unit
+flow is independent of $r$, giving the full assertion. The maps at
+other points of a circuit are conjugate by regular local propagation.
+Countable unions and suspension discard just a null set, including
+when all repetitions are considered.
+
+In a compact section box cover the flat locus of $\tau$ by the
+occupied cubes of side $h$. There are $O(h^{-(2d-2)})$ cubes. Taylor
+expansion at a flat point in each bounds the image diameter by
+$C_jh^j$ for every positive integer $j$. For any $\delta>0$ choose
+$j\delta>2d-2$ to make the sum of the $\delta$th powers tend to zero.
+The flat locus in a closed subbox is closed. Taking all such boxes
+for primitive returns proves the carrier assertion.
+\end{proof}
+
+In particular $\nu(\Per)=0$ exactly when the infinite-order fixed
+locus on every branch is section-null. This is the measure-theoretic
+passage from periodic to absolutely periodic states of
+\cite[Lemma~4.4]{NS}. A single flat point can be exceptional for
+smooth data.
+
+\begin{corollary}[Analytic billiards]\label{cor:analytic}
+Assume the metric and the boundary are real analytic up to the wall.
+Each law \eqref{law} is equivalent to $\nu(\Per)=0$, and also to the
+absence of a nonempty open patch returning at a common positive time.
+Equivalently, no regular section branch has the identity Taylor series
+at a fixed point.
+\end{corollary}
+
+\begin{proof}
+Each regular branch is analytic by analytic dependence of geodesics,
+transverse implicit solution and reflection. A flat fixed point
+therefore gives an identity branch on a connected neighborhood,
+with constant time by \eqref{first}. Suspending gives an open patch
+of states. Conversely, positive periodic measure gives such a point
+by the density argument. A patch returning at $t>0$ puts positive
+mass on the finite set $\{t/m:m\ge1,\ t/m\ge\ell\}$ of possible
+primitive periods. A Rajchman measure has no atoms
+(Lemma~\ref{lem:band}). The spectral equivalences now follow from
+Theorem~\ref{thm:test}, proved below.
+\end{proof}
+
+\section{A returning belt and an analytic obstacle}\label{sec:analytic}
+
+We construct the table before proving the spectral criterion. Folding
+a rotational sphere produces the returning rays. One must then break
+periodicity on a set of positive measure while preserving both the
+return patch and analyticity. A change of analytic metric supported
+away from the belt would be impossible on a connected sphere.
+Instead we introduce a second wall.
+
+\subsection{The metric and the mirror}
+
+On $S^d$ use $(\sin r\,\omega,\cos r)$, $\omega\in S^{d-1}$, and put
+\begin{equation}\label{sphere}
+ g=a(r)^2\dd r^2+\sin^2r\,g_{S^{d-1}},\qquad
+ x=\cos r,\qquad a(r)=1+x(1-x^2).
+\end{equation}
+Since $|x(1-x^2)|\le 2/(3\sqrt3)$, the factor is positive.
+In fact $(a^2-1)\dd r^2=(2x+x^2(1-x^2))\dd x^2$, exhibiting the
+analytic extension at each pole. The sectional curvature of a radial
+two-plane is
+\begin{equation}\label{curvature}
+ K_r=-\frac{1}{a\sin r}\frac{\dif}{\dif r}
+                 \left(\frac{\cos r}{a}\right)=\frac{1+2x^3}{a^3}.
+\end{equation}
+It is positive at the equator and negative near the south pole.
+
+The angular equation $\nabla_t^S(\sin^2r\,\dot\omega)=0$ puts the
+angular motion on an oriented great circle. With its angle $\phi$
+write $s=\sin^2r\,\dot\phi$. For $0<s<1$ the turns occur at
+$r_-=\arcsin s$ and $r_+=\pi-r_-$. The time and angle from one turn
+to the other are respectively
+\begin{equation}\label{turns}
+ \int_{r_-}^{r_+}\frac{a(r)\dd r}{\sqrt{1-s^2/\sin^2r}},
+ \qquad
+ \int_{r_-}^{r_+}\frac{s a(r)\dd r}
+ {\sin^2r\sqrt{1-s^2/\sin^2r}} .
+\end{equation}
+The odd part in $x$ cancels. Substituting $x=\sqrt{1-s^2}\cos u$
+in the remaining integrals gives $\int_0^\pi\dd u$ and
+$\int_0^\pi s(1-(1-s^2)\cos^2u)^{-1}\dd u$, both equal to $\pi$.
+A full oscillation restores position and velocity after time $2\pi$.
+
+Reflect the sphere by changing the sign of $\omega_1$ and retain the
+half with $\omega_1\ge0$. The fixed hypersphere is an analytic totally
+geodesic mirror, including at the poles. A transverse crossing folds
+to specular reflection. Remove the interior of a small analytic ball
+whose closure lies strictly inside the half in $0<r<\pi/4$. Allow
+small analytic normal deformations of its boundary within that
+region. The table is connected, with two disjoint boundary components,
+and retains both signs in \eqref{curvature}.
+
+For $s$ close to one, the whole geodesic stays in an equatorial
+belt. On an open set of angular great circles the first component
+has two simple zeros per revolution. Thus a full turn gives two
+transverse reflections without visiting the obstacle. A smaller
+open patch has both normal speeds bounded away from zero. This
+argument works for every allowed obstacle. Figure~\ref{fig:belt}
+shows one orbit in a two-dimensional section.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[scale=2.05, font=\small]
+ \draw[line width=.7pt] (0,0) circle (1);
+ \draw[densely dashed,thin] (-.916515,.4)--(.916515,.4)
+                        (-.916515,-.4)--(.916515,-.4);
+ \draw[thin] (0,.825) circle (.072);
+ \draw[thin] (.073,.825)--(1.08,.92)--(1.28,.92)
+   node[right]{obstacle};
+ \draw[thin] (-.707,.707)--(-1.12,.89)--(-1.32,.89)
+   node[left]{mirror};
+ \draw[thin] (.71,-.4)--(1.13,-.70)--(1.28,-.70)
+   node[right]{equatorial belt};
+ \draw[thin] (-.32,-.242)--(-1.05,-.61)--(-1.30,-.61)
+   node[left]{folded ray};
+ \pgfmathsetmacro{\tilt}{0.32}
+ \pgfmathsetmacro{\speed}{sqrt(1-\tilt*\tilt)}
+ \pgfmathsetmacro{\coeff}{\tilt*\speed*180/pi}
+ \draw[line width=.85pt,samples=181,domain=0:360,variable=\u]
+ plot ({cos(\u)*cos(\coeff*(cos(\u)-1))-\speed*sin(\u)*sin(\coeff*(cos(\u)-1))},{-\tilt*sin(\u)});
+ \fill (1,0) circle (.019);
+ \fill (-.98445,.17566) circle (.019);
+\end{tikzpicture}
+\caption{A meridional two-sphere projected onto
+$(\sin r\cos\phi,\cos r)$, with initial tilt $b=0.32$ as in
+Section~\ref{sec:conjugate}. The two sheets of the sphere have the same
+projection, so folding preserves the drawn curve. The outer circle
+is the mirror. The small circle represents the obstacle before
+perturbation. Both reflected legs stay in the indicated belt.}\label{fig:belt}
+\end{figure}
+
+\subsection{Choosing the second wall}\label{sec:wall}
+
+We show that one can choose an analytic obstacle for which almost
+every regular ray meeting it is nonperiodic. For smooth variations on an open part of a wall the same proof
+applies to rays hitting that part, using a dense family of
+compactly supported smooth variations there.
+
+Start with a small analytic coordinate ball. Parametrize the varied
+wall by normal graphs over its boundary, labelled by
+$x\in S^{d-1}$. At the current graph an increment $h$ gives normal
+displacement $\beta(x)h(x)$, where $\beta$ is nowhere zero and has
+constant sign for all graphs in a sufficiently small neighborhood.
+Consider a regular return branch on a fixed interior section. Denote
+the obstacle impact labels by $x_j(z)$ and the incoming absolute
+normal speeds by $c_j(z)>0$. Vary the graph at fixed input. The sum
+of the endpoint terms at a reflection is the difference of the
+incoming and outgoing covectors on the moved endpoint. Hence, with
+the normal chosen outward from the table,
+\[
+ \dot\tau=\alpha_{Pz}(\dot P)+V_h(z),\qquad
+ V_h(z)=\sum_j2c_j(z)\beta(x_j(z))h(x_j(z)).
+\]
+Differentiate \eqref{first} in the graph parameter and subtract
+$\dif_z(\alpha_{Pz}(\dot P))$. The section form is fixed, so
+\begin{equation}\label{wallvariation}
+ \dif_z V_h(\zeta)=(\dif\alpha)_{Pz}(\dot P,D_zP\,\zeta).
+\end{equation}
+
+A ray may visit the same physical point more than once. For a fixed
+graph and branch partition its fixed set by the equality pattern of
+the finite list of labels. At almost every point of each piece,
+coincident labels have equal differentials by the density argument.
+Each label map is a submersion, being local propagation to the
+collision section followed by projection to the base. Choose a smooth
+$h$ zero at all the labels with nonzero differential at one distinct
+label and zero differential at the others. At the chosen site the
+coefficients $2c_j\beta$ have the same sign and the differentials
+of the labels agree. Thus $\dif_z V_h\ne0$ and \eqref{wallvariation}
+gives $\dot P\ne0$. This holds at almost every fixed point of every
+branch visiting the obstacle, for each graph separately.
+
+To obtain analytic graphs take the restrictions $p_j$ of all
+monomials in the ambient coordinates of $S^{d-1}$ and use
+$\sum_j a_j u_jp_j$ with independent uniform $u_j\in[-1,1]$.
+Choose $a_j>0$ small enough for uniform absolute convergence on a
+fixed complex neighborhood of the sphere and for the graphs to stay
+in the specified neighborhood in $C^2$. The series defines analytic
+graphs. Polynomials approximate smooth functions with their first
+derivatives, by smooth extension, Gaussian convolution and Taylor
+approximation on a box. Thus the nonzero variation just found
+persists for some single coordinate of the series, by linearity
+and continuity in $C^1$.
+
+Use countably many branch charts in graph and section variables.
+Where one displacement component has nonzero derivative in $u_j$,
+its zeros for fixed $z$ and fixed other coordinates are isolated.
+Fubini gives almost sure section nullity there. The remaining fixed
+points have section measure zero for every graph, as proved above.
+All sets used here are measurable by the branch description and
+continuity of the coordinate derivatives. The outgoing obstacle
+section has positive flux and a relatively compact transverse patch
+suspends for a common positive time. For almost every graph this
+supplies positive nonperiodic Liouville measure. Fix one such graph.
+This is an existence argument for the shape of the obstacle.
+
+\subsection{A conjugate pair in a single flight}\label{sec:conjugate}
+
+By rotational symmetry the angular great circle and the two poles
+span a totally geodesic two-sphere. Use
+$\omega_1=\sin\phi$, $\omega_2=\cos\phi$ on it and start at the
+equator on the mirror with $\phi=0$, $\dot r=b>0$ small and
+$\dot\phi=\sqrt{1-b^2}$. The radial linearization at the equatorial
+geodesic is $u''+u=0$, $u(0)=0$, $u'(0)=1$, by \eqref{sphere}.
+Uniformly on bounded time intervals,
+\[
+ x(t)=-b\sin t+O(b^2),\qquad \dot\phi=1+O(b^2),\qquad
+ K_r(t)=1+3b\sin t+O(b^2).
+\]
+The next mirror time is $\pi+O(b^2)$. Along the unfolded geodesic
+let $Y$ solve $Y''+K_rY=0$, $Y(0)=0$, $Y'(0)=1$. Variation of
+constants gives
+\begin{equation}\label{jacobi}
+ Y(\pi)=-3b\int_0^\pi\sin(\pi-t)\sin^2t\dd t+O(b^2)
+       =-4b+O(b^2).
+\end{equation}
+Since $Y'(\pi)=-1+O(b)$, the simple zero near $\pi$ occurs at
+$\pi-4b+O(b^2)$, strictly before the next impact. Fix such a $b$
+and move the initial zero slightly into the leg. The second zero
+remains interior by continuous dependence. The resulting Jacobi
+field on the totally geodesic surface is also a Jacobi field in $M$.
+
+This proves all geometric assertions of Theorem~\ref{thm:example}.
+By Corollary~\ref{cor:analytic} the open return patch forces failure
+of both laws. It remains to establish the spectral criterion used in
+that corollary.
+
+\section{Short-time estimates without a dynamical assumption}\label{sec:short}
+
+Fix one boundary condition, put $N=N_B$ with $N=0$ on the negative
+axis and write $\rho=\dif N$. The local calculation at transverse
+returns will discard covectors close to singular rays. To control
+their spectral mass we need the full leading term for a short-time
+test independent of the discarded set. For this purpose we reduce the
+short-time trace to traces of metrics with null periodic set.
+
+\begin{proposition}\label{prop:short}
+There is $0<\sigma<\ell$ such that, for Schwartz functions $f,\eta$
+with Fourier transforms supported in $(-\sigma,\sigma)$,
+\begin{align}
+ \int f(\lambda-R)\dd\rho(\lambda)
+    &=dA R^k\int_{\R}f(s)\dd s+o(R^k),\label{short1}\\
+ (\eta*N)(R)&=A R^d+b_B R^k+o(R^k),\label{short2}
+\end{align}
+where in \eqref{short2} we require $\eta$ even and $\int\eta=1$.
+In particular
+\begin{equation}\label{band}
+ \rho([R-1,R+1])\le C(1+|R|)^k \qquad (R\in\R).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We use the following classical input for the smooth scalar problems.
+If singular and regular periodic states are null, then \eqref{law}
+holds \cite{Iv,Saf}. We also use the local perturbation result proved
+independently in Proposition~\ref{prop:prev}. Given finitely many
+metrics and an open $O\subset M^\circ$, there are arbitrarily small
+common smooth conformal perturbations flat off $O$ making the periodic
+states entering $O$ null for each metric.
+
+\paragraph{Comparison of four metrics.}
+Take a finite partition of unity $\chi_i$, $1\le i\le n$, with
+$K_i=\supp\chi_i$ compactly inside the small relative patches used
+in Section~\ref{sec:regular}. For each $i$ choose a closed neighborhood
+$W_i$ of $K_i$ still inside its patch. Use the perturbation result
+with $O=M^\circ$ to find $g_0$ conformal to $g$, as close as desired
+in $C^2$, with null periodic set. Put
+\[
+ g_i=g_0+\sum_{j\le i}\chi_j(g-g_0),\qquad g_n=g.
+\]
+Every $g_i$ is conformal to $g$. Thus the wall normal still annihilates
+the local function $q$ used in the period bound. The positive Hessian
+inequality persists on $W_i$ by closeness, for both $g_{i-1}$ and
+$g_i$. Neither can have a periodic orbit contained in $W_i$.
+
+For this pair use one more common factor, flat in its logarithm on
+$W_i$, with $O=M^\circ\setminus W_i$. Call the two auxiliary metrics
+$\widetilde g_{i-1}$ and $\widetilde g_i$ for this step only.
+Periodic rays visiting $O$ have measure zero for both metrics. A
+regular circuit outside this class would have to stay in $W_i$,
+where the metrics and all their jets are unchanged. The two auxiliary
+metrics therefore satisfy the classical hypothesis.
+
+Write $C_h(t)=\Tr\cos(tH_{B,h})$ for the distributional cosine trace
+of a metric $h$. For sufficiently small $|t|$,
+\begin{equation}\label{four}
+ C_{g_i}(t)-C_{g_{i-1}}(t)
+   =C_{\widetilde g_i}(t)-C_{\widetilde g_{i-1}}(t).
+\end{equation}
+Indeed, in a neighborhood of $K_i$ with closure in the relative
+interior of $W_i$, the original and auxiliary wave kernels agree
+pairwise by finite propagation. Outside a slightly smaller neighborhood
+the two original kernels agree with each other, as do the auxiliary
+ones, because the change from $g_{i-1}$ to $g_i$ is supported in
+$K_i$. The time can be chosen uniformly on these two closed regions.
+Use a spatial partition and take diagonal traces after smooth time
+testing. Equivalently one may identify all operators on half-densities.
+The energy inequality for the cosine wave equation gives the required
+locality for either boundary condition. Using the cosine here keeps
+the initial velocity zero. The volume and boundary area differences
+satisfy the same identity by locality.
+
+\paragraph{From the trace to the count.}
+Telescope \eqref{four} on a common time interval. The target trace
+is a finite signed sum of traces for metrics satisfying \eqref{law},
+with matching sums of both coefficients. Fourier inversion gives
+the corresponding identity for the tests in the proposition against
+the even measures $\rho+\check\rho$, where
+$\check\rho(E)=\rho(-E)$. The reflected part contributes
+$O(R^{-\infty})$ at positive frequency by polynomial growth of the
+count and Schwartz decay. This estimate includes the possible mass
+at zero.
+
+For a metric satisfying \eqref{law}, integration by parts gives
+\eqref{short1}. Indeed the degree $d$ term contributes
+$dA R^k\int f+O(R^{k-1})$, the degree $k$ term contributes
+$O(R^{k-1})$, and integration against the derivative of $f$ takes
+the remainder to $o(R^k)$. For \eqref{short2} the derivative of the
+difference between the target convolution and the signed sum of
+counting convolutions is $O(R^{-\infty})$. Its integral contributes
+$O(1)=o(R^k)$ since $d\ge2$. Convolution preserves the first two
+coefficients because $\int\eta=1$ and $\int s\eta(s)\dd s=0$.
+
+Finally choose a nonnegative Schwartz majorant $h$ of
+$\mathbf 1_{[-1,1]}$ with Fourier support inside $(-\sigma,\sigma)$.
+One can square a rescaled real band-limited Schwartz function
+nonzero at zero and multiply by a constant. Equation~\eqref{short1}
+yields \eqref{band} after enlarging the constant on bounded intervals.
+\end{proof}
+
+\section{The trace in a translated frequency band}\label{sec:trace}
+
+For $\psi\in C_c^\infty(\R)$ we use the convention
+\begin{equation}\label{fourier}
+ f(s)=\frac{1}{2\pi}\int_{\R} e^{-its}\psi(t)\dd t,\qquad
+ \psi(t)=\int_{\R}e^{its}f(s)\dd s .
+\end{equation}
+The time support is arbitrary but fixed. Write $\Gamma=\{e^{i\pi j/4}:j=0,\ldots,7\}$.
+
+\begin{proposition}\label{prop:trace}
+There is a measurable phase $\gamma_B:\Per\to\Gamma$, defined up to
+null sets, such that
+\begin{equation}\label{trace}
+\begin{aligned}
+ R^{-k}\int f(\lambda-R)\dd\rho(\lambda)
+ &=\frac{\nu(X)}{(2\pi)^d}\,\psi(0)\\
+ &\quad+\frac{1}{(2\pi)^d}\int_\Per
+    \sum_{m\in\Z\setminus\{0\}}\gamma_B(z)^m
+      e^{iRmL(z)}\psi(mL(z))\dd\nu(z)+o(1).
+\end{aligned}
+\end{equation}
+For $p$ reflections per primitive circuit, $\gamma_D=(-1)^p\gamma_N$ almost everywhere.
+\end{proposition}
+
+The sum is uniformly finite for each test since $L\ge\ell$.
+The zero-time constant is $\nu(X)/(2\pi)^d=dA$. The set of
+periodic states may have positive measure and empty interior. The proof will use
+stationary phase only in two variables transverse to the energy
+and time constraints, leaving all the unit cosphere variables
+unintegrated until the last step.
+
+\subsection{Regular wave propagation and the return symbol}
+
+Fix a horizon larger than $\sigma$ and the support radius of $\psi$.
+Retain states with regular propagation up to that horizon in both
+directions, with endpoints in the interior, and discard the null
+exceptional set of Lemma~\ref{lem:flat}. The retained states have
+full measure. At each of their returns the homogeneous canonical
+graph has the tangent space of the identity graph.
+
+We recall the precise local wave calculus used below
+\cite{GM,Hor,JSS}. Use half-densities and write $U(t)=e^{-itH_B}$.
+For compact interior input localized to a regular tube with finitely
+many transverse hits, and output in the interior, the propagated
+kernel has the homogeneous graph of billiard flow. In a chart where
+the final position $x$ and the initial covector $\xi$ parametrize the
+graph, its local representation modulo smooth kernels is
+\begin{equation}\label{kernel}
+ (2\pi)^{-d}\int e^{i(S(t,x,\xi)-y\cdot\xi)}a(t,x,\xi)\dd\xi .
+\end{equation}
+Here $S$ is real and homogeneous of degree one in $\xi$, the
+amplitude is classical of order zero, and
+\[
+ y=S_\xi,\qquad \xi_{\rm out}=S_x,\qquad S_t=-|S_x|_{g(x)} .
+\]
+The leading uncut amplitude in these coordinates is
+$|\det S_{x\xi}|^{1/2}$ times a Maslov factor and one factor
+$\epsilon_B$ for each hit. With a pseudodifferential operator on
+the input it is multiplied by its principal symbol at $(y,\xi)$.
+
+We record why no other phase enters. The scalar Laplacian on
+half-densities has zero subprincipal symbol, and the same holds for
+its positive square root in the interior by squaring. Transport
+therefore preserves the canonical graph half-density, whose
+expression in mixed coordinates gives the displayed determinant.
+The action density $\xi\cdot\partial_\xi r-r$ vanishes. At a hit,
+the two normal roots have opposite signs, equal absolute speed and
+the same tangential and time frequencies. Cancellation of boundary
+values gives $-1$ for Dirichlet, and cancellation of normal
+derivatives gives $+1$ for Neumann. The normal flux factors agree.
+The eikonal and transport equations can be continued to every order
+since the roots are distinct. A finite cover of a compact regular
+tube allows changes of phase by ordinary stationary phase through
+intermediate caustics, with factors $e^{i\pi j/4}$. Smooth errors
+are propagated by the wave equation. One may perform this construction
+for $2\cos(tH_B)$ and retain its negative temporal frequency branch,
+since the other branch contributes a rapidly decreasing translated
+test at $R>0$. No propagation statement at a glancing ray is needed.
+
+At a retained return the identity differential makes the mixed
+projection regular. In identical input and output coordinates,
+$S_{x\xi}=I$ and $S_{xx}=S_{\xi\xi}=0$ there. Define $\gamma_B(z)$
+as the leading coefficient for the uncut primitive return relative
+to the identity symbol. It is intrinsic since input and output
+coordinate changes cancel on this tangent graph. The countable
+return charts give measurability. In composing two return charts,
+the stationary Hessian in the intermediate position and momentum
+at the point is
+\[
+ \begin{pmatrix}0&-I\\-I&0\end{pmatrix}.
+\]
+Its determinant has modulus one and its signature is zero. Thus
+the coefficients multiply at the point, even if neither graph is
+the identity on a neighborhood. Adjunction gives the conjugate
+for negative time. This proves the asserted relation between the
+two boundary conditions and the power $\gamma_B^m$ in \eqref{trace}.
+
+\subsection{The reduction in time and radius}
+
+Let $Q$ be an order-zero pseudodifferential input cutoff with compact
+interior kernel support and principal symbol $q$, its full microsupport
+in a small conic neighborhood of a retained state. For an orthonormal
+eigenbasis $u_j$, with scalar products linear in the first entry,
+the localized expression is
+\begin{equation}\label{pairing}
+ R^{-k}\sum_j f(\lambda_j-R)\langle Qu_j,u_j\rangle
+ =\frac{R^{-k}}{2\pi}\int e^{iRt}\psi(t)\Tr(U(t)Q)\dd t .
+\end{equation}
+The pairing on the right is distributional. With the cosine
+construction the extra sum containing $f(-\lambda_j-R)$ is
+$O(R^{-\infty})$ by boundedness of $Q$ and polynomial spectral growth.
+
+The central state has finitely many returns in the time interval.
+Near each use \eqref{kernel}. Away from small neighborhoods of these
+times the graph misses the conormal to the spatial diagonal, giving
+a smooth trace by nonstationary phase. A hit at the output is
+separated from the compact interior input on the diagonal.
+Transverse stability of the itinerary and compactness of the
+remaining time set let us shrink the input patch once for all
+these statements. Nearby states can have other return differentials,
+but their returns must lie within the chosen charts.
+
+In a mixed chart set $y=x$, $\xi=Rr\theta$, $|\theta|_{g(x)}=1$,
+and define
+\[
+ F(t,x,\theta)=S(t,x,\theta)-x\cdot\theta .
+\]
+The phase divided by $R$ is $t+rF$. At a return $F=0$ by Euler's
+identity, and $F_t=-1$. Shrink the chart so $F_t<0$ and solve
+\begin{equation}\label{saddle}
+ F(t_*,x,\theta)=0,\qquad r_*=-1/F_t(t_*,x,\theta).
+\end{equation}
+The Hessian in $t,r$ and its determinant are
+\[
+ \begin{pmatrix}r_*F_{tt}&F_t\\F_t&0\end{pmatrix},
+ \qquad -F_t^2 .
+\]
+The signature is zero. The polar Jacobian is
+$R^d r^{d-1}\dd r\dd\nu(x,\theta)$. The factor from stationary phase
+is $2\pi/(R|F_t|)$. To localize radially, outside a fixed annulus
+around $r=1$ the time derivative of the unscaled phase has modulus
+at least $c(R+|\xi|)$ on the small chart. Repeated time integration
+by parts there gives rapid decay, using a smooth low-frequency
+cutoff. On the remaining compact range the chart contributes
+\begin{equation}\label{reduced}
+ (2\pi)^{-d}\int e^{iRt_*}
+ \frac{r_*^{d-1}\psi(t_*)}{|F_t(t_*,x,\theta)|}
+ a_0(t_*,x,\theta)\dd\nu(x,\theta)+O(R^{-1}),
+\end{equation}
+where $a_0$ includes all cutoffs and the input symbol.
+
+The critical set of $t_*$ consists precisely of returns in the
+chart. Indeed, differentiating \eqref{saddle} shows that $\dif t_*=0$
+exactly when the spatial and momentum differential of $F$ vanishes
+on the tangent space to the unit shell. Its radial derivative
+already vanishes by homogeneity and $F=0$. Thus $S_\xi=x$ and
+$S_x=\theta$, the two return conditions. On the noncritical open
+set approximate the restricted amplitude in $L^1(\nu)$ by smooth
+functions compactly supported there. Integration by parts for each
+approximant and then the $L^1$ estimate give $o(1)$ on that open
+set. What remains in \eqref{reduced} is the integral over the
+critical set with \emph{ambient} measure $\nu$.
+
+At almost every such point $r_*=|F_t|=1$ and $S_{x\xi}=I$.
+The remaining symbol is $q(z)\gamma_B(z)^m$ times the partition
+factors, with value $q(z)$ at time zero. Summing a finite
+microlocal partition proves \eqref{trace} with the left side of
+\eqref{pairing} and with $q$ inserted into both integrals on the
+right. The argument applies to any cutoff microsupported in a
+finite union of these patches.
+
+\subsection{Removal of the cutoff}
+
+Given $\delta>0$ choose a compact subset of retained states with
+complement of measure less than $\delta$. Cover it by finitely many
+of the good open patches. Choose $0\le q\le1$ smooth, equal to one
+on this compact set and supported in their union, and quantize with
+compact interior support there. The localized formula holds for
+$Q,Q^*$ and $Q^*Q$. Put $D_0=I-Q$. With the majorant $h$ in the
+proof of Proposition~\ref{prop:short} we have
+\begin{equation}\label{discard}
+ \limsup_{R\to\infty} R^{-k}
+ \sum_{|\lambda_j-R|\le1}\|D_0u_j\|^2
+ \le \frac{\int h}{(2\pi)^d}\int_X|1-q|^2\dd\nu
+ \le C\delta .
+\end{equation}
+Indeed, majorize the band by $h(\lambda_j-R)$ and expand $D_0^*D_0$.
+Use \eqref{short1} for the identity and the localized formula for
+the other terms. Only the zero mode contributes in the short time interval. Crucially $h$ is independent
+of $Q$.
+
+Cauchy--Schwarz with \eqref{band} and \eqref{discard} bounds the
+limsup cost of replacing $Q$ by $I$ in \eqref{pairing} by
+$O_f(\sqrt\delta)$. In detail, partition into unit intervals in
+$\lambda_j-R$ and apply the estimates to each fixed translate.
+Before taking the limsup the term for translate $n$ is bounded
+by $C\|D_0\|(1+|n|)^k\sup_{[n,n+1]}|f|$ for $R\ge1$. This bound
+is summable for the fixed cutoff, so one may first truncate and
+then remove the truncation. The change in the classical integrals
+is $O_\psi(\delta)$ by the uniform bound on repetitions. Letting
+$\delta\downarrow0$ proves Proposition~\ref{prop:trace}.
+
+
+\section{The ordinary count and the unweighted criterion}\label{sec:remove}
+
+\subsection{Returning from bands to the counting function}
+
+For the fixed condition $B$, \eqref{law} is equivalent to
+\begin{equation}\label{test}
+ R^{-k}\int f(\lambda-R)\dd\rho(\lambda)
+       \longrightarrow dA\int_\R f(s)\dd s
+\end{equation}
+for all tests in \eqref{fourier}. Necessity follows by the integration
+by parts used in \eqref{short1}, even with any constant in place of
+$b_B$. To see sufficiency put
+$\rho_R(E)=R^{-k}\rho(R+E)$ for $R\ge1$. Equation~\eqref{band} gives
+a uniform polynomial bound on the masses of unit intervals. Fourier
+cutoff approximates any Schwartz test in the Schwartz topology, so
+\eqref{test} gives vague convergence of $\rho_R$ to $dA\dd s$.
+Every bounded interval is a continuity set for this limit, regardless
+of the inclusion of its endpoints. Thus for every fixed real $s$,
+\[
+ R^{-k}\big(N(R)-N(R-s)\big)\longrightarrow dA s .
+\]
+By \eqref{band} the left side is bounded by $C(1+|s|)^{k+1}$.
+Integrating against the even normalized $\eta$ of \eqref{short2}
+gives $N(R)-(\eta*N)(R)=o(R^k)$ by dominated convergence. This
+proves \eqref{law} with its stated coefficient.
+
+\subsection{A measure on repeated times}
+
+Separate the periodic states according to the primitive phase for
+the fixed boundary condition. Put
+\begin{equation}\label{sectors}
+ \mu_\gamma=L_*\big(\nu|_{\{z\in\Per:\gamma_B(z)=\gamma\}}\big),
+ \qquad S_m(t)=mt,\qquad
+ \W=\sum_{m\ge1}\sum_{\gamma\in\Gamma}
+                  \gamma^m(S_m)_*\mu_\gamma .
+\end{equation}
+Here $\mu=\sum_\gamma\mu_\gamma$, and $\W$ is a locally finite complex
+measure supported in $[\ell,\infty)$. It mixes repetitions of
+different primitive periods. Positive-time tests in \eqref{trace}
+and \eqref{test} say exactly that
+$\int e^{iRt}\psi(t)\dd\W(t)\to0$ for all
+$\psi\in C_c^\infty((0,\infty))$. Negative-time terms follow by
+conjugation, and the gap at zero permits the two parts to be split
+smoothly. We will use the following elementary fact to interpret this
+one-sided limit.
+
+\begin{lemma}\label{lem:band}
+If a finite complex measure $\beta$ has Fourier transform tending
+to zero at $+\infty$, then every finite measure absolutely continuous
+with respect to $|\beta|$ is Rajchman. In particular $\beta$ has no
+atoms.
+\end{lemma}
+
+\begin{proof}
+Multiplication by an exponential translates the Fourier transform.
+Finite linear combinations of exponentials are dense in
+$L^1(|\beta|)$, since an annihilating bounded function would give
+a finite measure with zero Fourier transform and hence would vanish
+almost everywhere. Approximation therefore gives the one-sided limit
+for $u\beta$ whenever $u\in L^1(|\beta|)$. Taking $u$ equal to the
+conjugate polar factor gives the limit for $|\beta|$, for which
+symmetry gives decay also at $-\infty$. Apply the approximation
+again to its densities. An atom would yield a point mass with this
+decay, which is impossible.
+\end{proof}
+
+Consequently \eqref{test} holds exactly when every smooth compact
+localization of $\W$ on the positive axis is Rajchman. If $\mu$ is
+Rajchman, this follows from Lemma~\ref{lem:band}, invariance under
+nonzero dilation and local finiteness of the sum. The reverse
+implication needs all repetitions.
+
+\subsection{Eliminating the phases}
+
+\begin{lemma}\label{lem:recover}
+Let the $\mu_\gamma$ be arbitrary finite positive measures on
+$[\ell,\infty)$, $\ell>0$, and $\Gamma$ any finite subset of the unit
+circle. If every smooth compact localization of \eqref{sectors} on
+the positive axis is Rajchman, then $\sum_\gamma\mu_\gamma$ is
+Rajchman.
+\end{lemma}
+
+\begin{proof}
+For each $\gamma$ split $\mu_\gamma$ into a Rajchman restriction and
+a positive remainder $\sigma_\gamma$ singular to every finite positive
+Rajchman measure. Here is a direct construction. Maximize the mass
+of a Borel set on which the restriction is Rajchman. The union of a
+maximizing sequence achieves the supremum, by disjointifying, applying
+Lemma~\ref{lem:band} and using closure under limits in variation norm.
+If the remainder had a nonzero absolutely continuous part relative to
+a positive Rajchman measure, discard a null carrier for the singular
+part of that decomposition. The resulting restriction would increase
+the maximum, a contradiction.
+
+Subtract the contributions of the Rajchman restrictions from $\W$.
+Each smooth compact localization of the remainder is Rajchman.
+Its variation is dominated by a finite sum of positive multiples of
+dilates of the $\sigma_\gamma$. Each dilate remains singular to
+every positive Rajchman measure by inverse dilation. In particular
+the dominating sum is singular to the variation itself, which is
+Rajchman by Lemma~\ref{lem:band}. The variation must be zero. We have
+therefore obtained an identity of locally finite measures,
+\begin{equation}\label{zero}
+ \sum_{m\ge1}\sum_{\gamma\in\Gamma}
+          \gamma^m (S_m)_*\sigma_\gamma=0.
+\end{equation}
+
+For $s>0$ integrate \eqref{zero} against $e^{-st}$ and sum the
+geometric series. Absolute integrability follows from the bound
+$\|\mu\|\sum_{m\ge1}e^{-sm\ell}$, with $\mu=\sum_\gamma\mu_\gamma$.
+Thus
+\begin{equation}\label{laplace}
+ 0=\sum_{\gamma\in\Gamma}\int
+       \frac{\gamma}{e^{st}-\gamma}\dd\sigma_\gamma(t).
+\end{equation}
+For $\gamma\ne1$ the modulus of the integrand is bounded by
+$|1-\gamma|^{-1}$ uniformly in $s,t>0$. For the phase $1$,
+\[
+ 0<\frac{s}{e^{st}-1}\le\frac1t\le\frac1\ell,\qquad
+ \lim_{s\downarrow0}\frac{s}{e^{st}-1}=\frac1t .
+\]
+Multiplying \eqref{laplace} by $s$ and passing to the limit gives
+$\int t^{-1}\dd\sigma_1=0$. Positivity forces $\sigma_1=0$, where
+an absent phase is interpreted as a zero measure.
+
+Return to \eqref{laplace} without the factor $s$. For every
+remaining phase
+\[
+ \operatorname{Re}\frac{\gamma}{1-\gamma}=-\frac12 .
+\]
+Bounded convergence and the finiteness of $\Gamma$ now give
+$0=-\tfrac12\sum_{\gamma\ne1}\|\sigma_\gamma\|$. All remainders
+vanish, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+For each boundary condition separately, \eqref{law} is equivalent
+to \eqref{test}, which by Proposition~\ref{prop:trace} and
+Lemma~\ref{lem:band} is equivalent to local Fourier decay of $\W$.
+Lemma~\ref{lem:recover} and the direct implication preceding it
+identify this with \eqref{criterion}. The positive measure $\mu$
+is the same for both conditions. The argument from bands also shows
+uniqueness of the constant second coefficient. This completes the
+proofs of Corollary~\ref{cor:analytic} and
+Theorem~\ref{thm:example}.
+\end{proof}
+
+\subsection{Limits of translated spectra}\label{sec:comb}
+
+To detect concentration in windows of vanishing width we keep
+the phase in \eqref{trace}. Let $\kappa_R$ be the image of
+$\nu|_\Per$ under
+\[
+ z\longmapsto \big(L(z),\gamma_B(z)e^{iR L(z)}\big)
+             \in [\ell,\infty)\times S^1 .
+\]
+The fixed first marginal $\mu$ gives tightness. Along every sequence
+$R\to\infty$ there is a subsequence with weak limit $\kappa$.
+On such a subsequence the measures $\rho_R$ converge vaguely to
+\begin{equation}\label{comb}
+ \frac{1}{(2\pi)^d}\left[
+   \nu(X\setminus\Per)\dd s+
+   \int \frac{2\pi}{t}\sum_{j\in\Z}
+       \delta_{(2\pi j-\arg u)/t}(\dif s)\dd\kappa(t,u)\right].
+\end{equation}
+Indeed, include the periodic portion of the zero mode in the sum
+in \eqref{trace}. Its integrand becomes $\sum_{m\in\Z}u^m\psi(mt)$,
+bounded and continuous with a uniformly finite number of nonzero
+terms. Fourier series for the periodization of $f$ give
+\[
+ \sum_{m\in\Z}u^m\psi(mt)=
+  \frac{2\pi}{t}\sum_{j\in\Z} f\left(\frac{2\pi j-\arg u}{t}\right).
+\]
+The choice of argument is immaterial. The weighted sum of point
+masses has mass at most $1+2\pi/\ell$ on each unit interval.
+Equation~\eqref{band} and Schwartz approximation as in
+\eqref{test} extend the convergence to compactly supported
+continuous tests.
+
+The mass at zero in \eqref{comb} is
+$(2\pi)^{-d}\int_{\{u=1\}}(2\pi/t)\dd\kappa$. Thus windows as in
+\eqref{windows} for a fixed condition exist exactly when some
+subsequential limit has $\kappa\{u=1\}>0$. For necessity bound the
+window masses from above using fixed closed intervals about zero,
+then shrink the intervals. For sufficiency use the lower bound
+for open intervals of radii $1/j$ and choose a diagonal subsequence.
+If two limits along the same sequence have a positive atom at zero,
+this selection works simultaneously for both. No quantitative rate
+of contraction follows.
+
+
+\section{Prescribing the primitive times on a ball}\label{sec:ball}
+
+A collision map determines the differential of the flight time
+through \eqref{first}. On a disconnected fixed set the flight
+times can nevertheless vary. We exploit this freedom by changing
+the angular advance on complementary intervals. The integral of the
+change on each gap will prescribe the difference of the two endpoint
+periods.
+
+\subsection{Recovering a metric from the flight angle}
+
+On the unit ball consider
+\begin{equation}\label{radial}
+ g=a(r)^2\dd r^2+r^2g_{S^{d-1}},\qquad 0\le r\le1.
+\end{equation}
+We require $a>0$, smooth in $r^2$, with $a(0)=1$ and $a=1$ near
+the wall. Then $(a^2-1)/r^2$ is smooth in $r^2$, so the metric is
+smooth at the center. The collar is Euclidean and all outward
+principal curvatures are one.
+
+The conserved angular momentum magnitude $s=r^2|\dot\omega|$ is
+the tangential speed at the wall. For $0<s<1$ a flight goes down
+to $r=s$ and back along an angular great circle, and reflection
+reverses only the radial velocity. The turn is a strict radial
+minimum since the derivative of $r$ with respect to radial distance
+is $1/a>0$.
+The travel time to the turn is finite by the integrable square-root
+singularity. Meridians pass through the center. Thus all interior
+geodesics reach the wall in both directions.
+
+The radial action $I$, angular advance $\Theta$ and flight time $\T$
+are obtained from $a^2\dot r^2+s^2/r^2=1$ and $\dot\phi=s/r^2$.
+\begin{equation}\label{action}
+\begin{aligned}
+ I(s)&=2\int_s^1 a(r)\sqrt{1-s^2/r^2}\dd r,\\
+ \Theta(s)&=-I'(s)=2s\int_s^1\frac{a(r)}{r\sqrt{r^2-s^2}}\dd r,\\
+ \T(s)&=I(s)+s\Theta(s)=\int_s^1\Theta(v)\dd v+s\Theta(s).
+\end{aligned}
+\end{equation}
+The substitution $r^2=s^2+u^2$ resolves the lower endpoint in
+the differentiated integral. In particular $\T'=s\Theta'$.
+The collision map is great-circle flow through angle $\Theta(s)$
+at fixed $s$, so closure is equivalent to
+$\Theta(s)/(2\pi)\in\mathbb Q$. At angle $\pi$ the first hit is
+antipodal, and two hits restore the full state. The primitive period
+is then
+\begin{equation}\label{period}
+ L(s)=2\T(s)=2\pi+2\int_s^1(\Theta(v)-\pi)\dd v .
+\end{equation}
+
+For $F\in C^\infty[0,1]$ vanishing near one prescribe
+\begin{equation}\label{abel}
+\begin{aligned}
+ \Theta(s)&=2\arccos s+s F(s^2),\\
+ a(\sqrt{x})&=1+xB(x),\qquad
+ B(x)=-\frac1\pi\int_x^1\frac{F'(y)}{\sqrt{y-x}}\dd y .
+\end{aligned}
+\end{equation}
+This realizes the desired angle whenever $a>0$. In fact the
+substitution $y=s^2$, $x=r^2$ in \eqref{action} gives the
+perturbation of the Euclidean angle divided by $s$ as
+\[
+ \int_y^1\frac{B(x)}{\sqrt{x-y}}\dd x
+ =-\frac1\pi\int_y^1F'(v)
+       \left(\int_y^v\frac{\dd x}{\sqrt{(v-x)(x-y)}}\right)\dd v
+ =F(y).
+\]
+The inner integral equals $\pi$, also justifying absolute
+integrability. Writing $y=x+u^2$ in \eqref{abel} and extending $F$
+smoothly past zero and by zero past one shows smoothness through the
+endpoints and continuity of $F\mapsto B$ from $C^{j+1}$ to $C^j$.
+
+\subsection{A flat angle on a set of positive measure}
+
+Put $h=1/16$ and $E(v)=e^{-1/v}$ for $v>0$, $E(v)=0$ for $v\le0$.
+Define
+\[
+ \chi(y)=\frac{E(2h-y)}{E(2h-y)+E(y-h)},\qquad
+ F_0(y)=\chi(y)\frac{2\arcsin\sqrt y}{\sqrt y},
+\]
+with the smooth value at zero and with $F_0=0$ for $y\ge2h$.
+The base angle is $\pi$ up to $s=\sqrt h$. To check positivity
+in \eqref{abel}, the increasing factor multiplying $\chi$ is
+$2\int_0^1(1-yt^2)^{-1/2}\dd t$, with derivative at most one on
+$[0,2h]$. As $\chi$ is nonincreasing, $F_0'\le1$ there, so
+$B_0\ge-2\sqrt{2h}/\pi$. This leaves a positive margin for
+small perturbations in $C^1$. Near $2h$ from below the logarithmic
+derivative of $\chi$ tends to $-\infty$, hence $F_0'<0$ there.
+Thus $a>1$ somewhere and $a=1$ farther out, properties unchanged
+by perturbations supported in $y\le h$. Since $a(0)=1$, $a'$ takes
+both signs, as does the radial curvature $a'(r)/(r a(r)^3)$.
+
+In $[a_*,b_*]=[1/16,3/16]\subset(0,\sqrt h)$ form a symmetric
+Cantor set $C$. At stage $n\ge1$ remove from the middle of each
+surviving interval a gap of length $w4^{-n}$, where $w=b_*-a_*$.
+The removed length is $\sum_{n\ge1}2^{n-1}w4^{-n}=w/2$.
+All cylinders at the same level have equal surviving mass, so the
+left and right digits $\varepsilon_n=-1,+1$ are independent fair
+signs under normalized Lebesgue measure on $C$.
+
+Choose a positive sequence satisfying
+\begin{equation}\label{separation}
+ q_n>\sum_{j>n}q_j,\qquad
+ 4^{mn}q_n\longrightarrow0\quad\text{for every integer }m\ge1.
+\end{equation}
+Let $\beta$ be the unit-integral multiple of $E(v)E(1-v)$.
+On a level $n$ gap $(u,u+l)$ put
+\begin{equation}\label{gap}
+ D(s)=\frac{q_n-\sum_{j>n}q_j}{l}
+                 \,\beta\left(\frac{s-u}{l}\right).
+\end{equation}
+Set $D=0$ on $C$. The $j$th derivative on a gap is bounded by
+$C_jq_nl^{-j-1}$. Disjointness of the gaps and \eqref{separation}
+give convergence of the finite-stage sums in every smooth norm.
+In particular $D$ is flat on $C$. Complete the definition by
+\[
+ D(s)=
+ \begin{cases}
+ s E(a_*^2-s^2),&0\le s<a_*,\\
+ E(s-b_*)E(\sqrt h-s),& b_*<s<\sqrt h,\\
+ 0,&\sqrt h\le s\le1 .
+ \end{cases}
+\]
+Then $G(y)=D(\sqrt y)/\sqrt y$ extends smoothly at zero and is
+supported in $[0,h]$.
+
+Use $F=F_0+\eps G$ for sufficiently small $\eps>0$. Below $\sqrt h$
+the angle is $\pi+\eps D(s)$. On $C$ the second collision return
+agrees to every order with the identity, since great-circle flow
+through $2\pi$ is the identity and $D$ is flat. On every complementary
+interval below $\sqrt h$ the angle is nonconstant analytic. It is
+also nonconstant analytic on $(\sqrt h,\sqrt{2h})$ and
+$(\sqrt{2h},1)$, by the distinct endpoint values. Each rational
+multiple of $2\pi$ has a discrete level set on each such interval.
+Outside $C$ this leaves at most countably many periodic momenta,
+including endpoints and $s=0$. They have zero flux. Every interval
+of momenta meets a nonconstant portion containing irrational angles,
+so the periodic set has empty interior.
+
+\subsection{The distribution seen by the interior flow}
+
+For $s\in C$ the integrals in \eqref{period} give, with a constant $L_0$,
+\begin{equation}\label{digits}
+ L(s)=L_0-\eps\sum_{n\ge1}\varepsilon_n(s)q_n .
+\end{equation}
+Indeed the ordered digit sum increases by
+$2(q_n-\sum_{j>n}q_j)$ between the endpoints of a level $n$ gap,
+as the left endpoint has all subsequent digits positive and the
+right endpoint has them negative. By \eqref{gap} the change of
+$L$ is $-\eps$ times this difference. The total oscillation of the
+digit sum left inside all level $N$ cylinders is bounded by
+$2^{N+1}\sum_{j>N}q_j\to0$. The integral of $D$ over $C$ vanishes,
+so summing gap changes proves \eqref{digits} on the whole set.
+The separation inequality makes the digit map injective.
+
+In tangential momentum coordinates the flux \eqref{flux} is wall
+area times Lebesgue measure on the open unit momentum ball. Indeed,
+projection of the unit hemisphere has Jacobian $|\langle v,n\rangle|$.
+Integrate the remaining angular variables and suspend each outgoing
+state through one flight. Up to null sets, $\mu$ is the image under
+\eqref{digits} of
+\begin{equation}\label{mass}
+ |S^{d-1}|\,|S^{d-2}|\,\T(s)s^{d-2}\mathbf1_C(s)\dd s ,
+\end{equation}
+where $|S^0|=2$. Each interior state is thereby counted once, with
+the preceding collision as its base point. The weight is bounded
+above and below by positive constants on $C$. Thus $\mu$ and the
+affine image of the fair digit law are mutually absolutely continuous.
+By Lemma~\ref{lem:band} their decay properties coincide. Both
+are atomless by injectivity. For each fixed $t>0$ a return requires
+$L=t/m$ for some $m\ge1$, a null event. This proves the common
+geometric assertions of Theorem~\ref{thm:balls}.
+
+\section{Two atomless distributions with opposite outcomes}\label{sec:digits}
+
+For independent fair digits the Fourier transform of the sum in
+\eqref{digits} is
+\begin{equation}\label{product}
+ \mathbb E\exp\left(it\sum_n\varepsilon_n q_n\right)
+       =\prod_{n\ge1}\cos(tq_n).
+\end{equation}
+Absolute summability justifies the limit of the finite products.
+We need choices compatible with the rapid decrease in
+\eqref{separation}. The existence of Rajchman measures on very small
+Cantor sets is classical \cite{Bluhm}. Here the coefficients must
+also give the prescribed smooth interpolation on $C$.
+
+\subsection{Failure with simultaneous clusters}
+
+Choose $b_n=n^2+3n$ and $q_n=2^{-b_n}$. Successive ratios are
+$2^{-2n-4}$, so \eqref{separation} holds. At $t_N=2\pi/q_N$
+the first $N$ factors of \eqref{product} equal one and the tail
+phase has modulus at most $2\pi\sum_{j>N}q_j/q_N\to0$ uniformly
+in the digits. Consequently the transform of $\mu$ at
+$R_N=t_N/\eps$ tends in modulus to its full mass, even with the
+weight in \eqref{mass}. Theorem~\ref{thm:test} rules out both laws.
+
+To obtain the same narrow windows for both spectra we choose the
+scale $\eps$. On $C$ the angle is fixed at $\pi$, so \eqref{period}
+gives $L_0=A_0+\eps A_1$ with $A_0>0$. Put $j_n=n\bmod 8$ in
+$\{0,\ldots,7\}$ and prescribe
+\begin{equation}\label{coding}
+ \frac{L_0}{\eps}=K+\sum_{n\ge1}2^{-b_n}\frac{j_n}{8}.
+\end{equation}
+Taking the integer $K$ sufficiently large determines a positive
+$\eps$ as small as desired. In $2^{b_N}L_0/\eps$, terms with
+$n<N$ are integers since the exponent gaps exceed three. The
+tail after $N$ tends to zero. Uniform digit alignment then gives
+\[
+ e^{iR_N L(s)}\longrightarrow e^{2\pi i j/8}
+ \quad\text{uniformly for }s\in C\text{ along }j_N=j.
+\]
+There are two reflections in each primitive circuit on $C$, hence
+$\gamma_D=\gamma_N$ almost everywhere there. Choose a phase of
+positive mass and $j$ so that the displayed limit is its inverse.
+All periodic mass comes from $C$ up to null sets. The two phase
+measures of Section~\ref{sec:comb} consequently have the same limit
+on this subsequence, charging $u=1$. Equation~\eqref{comb} gives
+\eqref{windows}. This assertion allows distinct eigenvalues in the
+windows.
+
+\subsection{Decay with positive periodic measure}
+
+Let
+\[
+ r_n=\exp\big(-6n\sqrt{\log(n+1)}\big),\qquad
+ q_n\text{ independent and uniform on }[r_n,2r_n].
+\]
+Since $r_{n+1}/r_n\le e^{-6\sqrt{\log 2}}<1/100$, every choice
+satisfies \eqref{separation}. The key balance is that $\log(1/r_n)$
+grows faster than $n$ but is $o(n\log n)$.
+
+Fix $0<\zeta<1$. For $t\in J_N=[1/r_N,1/r_{N+1}]$ and $j\le N$,
+the variable $tq_j$ is uniform on an interval of length $tr_j\ge1$.
+Its intersection with the $O(\eta)$ neighborhoods of $\pi\Z$ gives
+$\mathbb P\{|\sin(tq_j)|\le\eta\}\le C\eta$ for $0<\eta<1/2$.
+If the first $N$ factors of \eqref{product} have product of modulus
+greater than $\zeta/2$, then
+\[
+ \sum_{j\le N}\sin^2(tq_j)\le 2\log(2/\zeta),
+\]
+by $1-u\le e^{-u}$. At least half the indices must satisfy
+$|\sin(tq_j)|\le(4\log(2/\zeta)/N)^{1/2}$. Independence and the
+union bound over subsets give a probability at most
+$2^N(C_\zeta/\sqrt N)^{N/2}$ for all large $N$.
+
+Every partial product has Lipschitz constant at most
+$D_*=2\sum_j r_j$. Use a deterministic net in $J_N$ of mesh at
+most $\zeta/(4D_*)$ with $O_\zeta(1+1/r_{N+1})$ points, including
+the endpoints. The logarithm of the bound for any net failure is
+at most $-\tfrac14N\log N+o(N\log N)$, so the probabilities are
+summable. By Borel--Cantelli, almost surely the product through $N$
+has modulus at most $\zeta$ throughout $J_N$ for all large $N$.
+The remaining factors have modulus at most one. Intersecting over
+$\zeta=1/j$, $j\ge2$, and using symmetry proves decay at both ends
+of the line. Fix any realization in this full-probability set.
+Lemma~\ref{lem:band}, \eqref{mass} and Theorem~\ref{thm:test} give
+both laws, completing the proof of Theorem~\ref{thm:balls}.
+
+
+\appendix
+\section{Localized perturbations of the metric}\label{sec:perturb}
+
+We prove the simultaneous perturbation assertion used in
+Section~\ref{sec:short}. The construction changes the return
+position and direction together. This is useful even at a focus,
+where changing only the initial velocity may have no first-order
+effect on the terminal position.
+
+\begin{proposition}\label{prop:prev}
+Let $O\subset M^\circ$ be open. There is a compactly supported
+probability law on smooth functions $f$ flat off $O$, with support
+in any prescribed neighborhood of zero, having the following
+property. For each fixed smooth $f_0$ and each prescribed smooth
+finite-dimensional family $g_b$ of metrics, almost surely every
+metric $e^{2(f+f_0)}g_b$ has a null set of regular periodic states
+visiting $O$. The parameter manifold is assumed second countable.
+The exceptional event may depend on the family and $f_0$.
+
+The same assertion holds for additive smooth symmetric tensor
+perturbations when the output is positive definite. For each family
+the good shifts contain a residual set. In particular one can take
+$O=M^\circ$ and preserve all boundary jets of the translated
+background.
+\end{proposition}
+
+\begin{proof}
+We first prove the infinitesimal assertion at a fixed metric.
+Discard the circuits with a normal impact. Their collision flux is
+zero since $d-1>0$, so their suspension is null. A primitive circuit
+without such an impact and visiting $O$ has a small embedded free
+subarc in $O$ visited just once. Indeed, repeated oriented tangency
+would contradict primitivity. Opposite velocities at the same point
+would force the intervening segment to coincide with its reverse.
+Its midpoint would have to be a normal reflection, since a unit
+velocity at an interior midpoint cannot equal its negative. All
+other intersections are isolated in the pair of time variables by
+linear independence of the velocities. Restrict to a compact
+subinterval in the chosen free leg. Local injectivity near the time
+diagonal and compactness away from it leave only finitely many
+intersections. The same reasoning gives separate arcs for any
+finite collection of distinct unoriented circuits, each arc missing
+all other circuits and the chosen section crossings. Shrink the
+arcs and choose disjoint tubes with these properties.
+
+\paragraph{Control on an arc.}
+Use a conformal variation $e^{2sf}g$ in the selected tube. In Fermi
+coordinates take $f$ zero on the arc with prescribed compactly
+supported normal gradient $w(t)$, using a linear function of the
+normal coordinates and a cutoff. The variation of the connection
+on the unit tangent $v$ is $2\dif f(v)v-\nabla f$. In a parallel
+normal frame the forced Jacobi equation for the variation with
+fixed incoming data is therefore
+\begin{equation}\label{control}
+ J''+\mathcal R J=w,\qquad J=J'=0\quad\text{before the support},
+\end{equation}
+where $\mathcal R J=\operatorname{Riem}(J,v)v$. There is no
+tangential forcing. Given any transverse Cauchy data at the far
+end, solve the homogeneous equation backward, multiply by a smooth
+time cutoff rising from zero to one within the arc, and apply the
+Jacobi operator to the product to obtain $w$. This realizes the
+desired position and velocity. Subsequent flight and reflected
+section maps are local diffeomorphisms by reversal. Thus the
+displacement $Pz-z$ has derivative of rank $n_0=2d-2$ in the
+metric directions. For $p$ distinct unoriented circuits the joint
+rank is $pn_0$ by the separate tubes. For additive variations use
+directions $2fg$ at the actual metric.
+
+\paragraph{A common random shift.}
+Choose a countable dense list $f_j$ in $C_c^\infty(O)$ with the
+induced smooth topology on $M$. For independent uniform
+$u_j\in[-1,1]$ put
+\begin{equation}\label{random}
+ f=\sum_{j\ge1}\delta_j u_j f_j,\qquad
+ 0<\delta_j(1+\|f_j\|_{C^j})\le2^{-j}.
+\end{equation}
+Uniform convergence of every derivative gives a continuous map from
+the compact product cube to the smooth space. Its image is flat off
+$O$ and can be made arbitrarily small by decreasing amplitudes.
+Use a dense list of tensors for the additive case.
+
+Let $m$ be the parameter dimension and choose $p$ with $pn_0>m$.
+Use sections in the bundle of directions, independent of the
+metric, and consider $p$ primitive returns on distinct unoriented
+circuits as above. At the tuple some $pn_0$ coordinate columns of
+\eqref{random} give an invertible displacement minor. This follows
+from the rank calculation, density and continuity of the derivative
+in smooth metric directions. Multiplication of the columns by the
+nonzero $\delta_j$ preserves the rank.
+
+Use countably many open branch charts with specified nonzero
+minors, possible by second countability. Freeze the coordinates
+outside the minor. In the variables consisting of the $pn_0$
+selected coefficients, $b$ and the $p$ section points, the joint
+zeros form a smooth manifold of dimension $m+pn_0$. One can extend
+the selected coefficients slightly past the endpoints when necessary.
+Its projection to the selected coefficients and section tuple has
+measure zero in dimension $2pn_0$, by locally Lipschitz
+parametrization. The assertion is measurable by exhausting each
+open chart with compact pieces in the product cube and compact
+parameter and section boxes. The corresponding projected zero sets
+are compact. Fubini now gives, almost surely, a null set of tuples
+admitting \emph{any} parameter in the chart.
+
+If one parameter had positive periodic measure entering $O$, some
+primitive section branch would have positive section measure after
+discarding normal hits for that parameter. Almost every $p$-tuple
+there consists of distinct unoriented circuits, because a given
+circuit and its reverse have at most countably many transverse
+crossings of the section. This contradicts the projection estimate.
+The argument yields a single draw for all the prescribed parameters.
+
+\paragraph{Residual shifts.}
+Work in the smooth shift space, or its closed subspace of shifts
+flat off $O$. Cover the charts with an invertible minor by countably
+many products of closed shift neighborhoods and compact parameter
+and section boxes contained in the charts. In each product the
+projection of the zero set to shift and tuple is closed by compactness
+of the parameter box. Its tuple fibers lie in a fixed compact box.
+Their volume is upper semicontinuous, by compactness and outer
+regularity. The set of shifts where this volume is at least $1/j$
+is closed and has empty interior by the small random shifts about
+any center just proved. These sets, over all boxes and $j$, cover
+the bad shifts. This gives the residual assertion.
+\end{proof}
+
+\paragraph{Analytic variations.}
+For an analytically embedded compact table with analytic background
+one can take analytic conformal factors on the whole table if the
+boundary jets are free. Take the polynomial
+restrictions in place of the list in \eqref{random} and require
+absolute uniform convergence on a fixed complex neighborhood of the
+embedded compact set. Smooth extension, Gaussian convolution and
+polynomial approximation give density in every fixed finite
+differentiability norm. The rank test only requires approximation of
+the localized directions in such a norm, so the same projection
+argument applies. This gives the probability assertion for analytic
+families without requiring a topology on the union of their domains
+of analytic continuation.
+
+\section*{Finite checks}
+\addcontentsline{toc}{section}{Finite checks}
+The companion program checks the projected mirror contacts in
+Figure~\ref{fig:belt}, sample turning integrals and the Jacobi variation in Section~\ref{sec:analytic}, the signature in
+\eqref{saddle}, the phase sums in \eqref{laplace} and the signs and
+weights in \eqref{comb}. It checks the Abel normalization on a
+hundred monomials by rational arithmetic and numerically recovers
+the base flight angle. Finite digit sums test the gap formula,
+the Fourier product and the phase choice for the common windows.
+The finite checks do not establish the perturbation or wave propagation
+results, the limiting arguments or the probabilistic existence assertions.
+
+\clearpage
+\section*{Author contributions and use of AI}
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+
+\bibitem{Bluhm}
+C.~E.~Bluhm,
+\doi{10.1090/S0002-9939-00-05276-X}{Liouville numbers, Rajchman measures, and small Cantor sets},
+\emph{Proc. Amer. Math. Soc.} \textbf{128} (2000), no.~9, 2637--2640.
+
+\bibitem{DG}
+J.~J.~Duistermaat and V.~W.~Guillemin,
+\doi{10.1007/BF01405172}{The spectrum of positive elliptic operators and periodic bicharacteristics},
+\emph{Invent. Math.} \textbf{29} (1975), no.~1, 39--79.
+
+\bibitem{GM}
+V.~Guillemin and R.~Melrose,
+\doi{10.1016/0001-8708(79)90042-2}{The Poisson summation formula for manifolds with boundary},
+\emph{Adv. Math.} \textbf{32} (1979), no.~3, 204--232.
+
+\bibitem{Hor}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators},
+vols.~III and IV, Grundlehren der mathematischen Wissenschaften
+\textbf{274} and \textbf{275}, Springer, Berlin, 1985.
+
+\bibitem{Iv}
+V.~Ya.~Ivrii,
+\doi{10.1007/BF01086550}{Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary},
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), no.~2, 98--106.
+
+\bibitem{IvBook}
+V.~Ivrii,
+\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{\emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}},
+online monograph, 2023.
+
+\bibitem{JSS}
+D.~Jakobson, Yu.~Safarov and A.~Strohmaier, with an appendix by
+Y.~Colin de Verdi\`ere,
+\doi{10.1353/ajm.2015.0027}{The semiclassical theory of discontinuous systems and ray-splitting billiards},
+\emph{Amer. J. Math.} \textbf{137} (2015), no.~4, 859--906.
+
+\bibitem{KSS}
+K.~Kiyohara, S.~V.~Sabau and K.~Shibuya,
+\doi{10.1142/S0219887819410032}{The geometry of a positively curved Zoll surface of revolution},
+\emph{Int. J. Geom. Methods Mod. Phys.} \textbf{16} (2019),
+suppl.~2, 1941003.
+
+\bibitem{NS}
+M.~Novitskii and Yu.~Safarov,
+\href{https://arxiv.org/abs/math/0110134}{Periodic points of quasianalytic Hamiltonian billiards},
+in \emph{Entire Functions in Modern Analysis}, Israel Math. Conf. Proc.
+\textbf{15}, Bar-Ilan University, Ramat Gan, 2001, 269--287.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu,
+\doi{10.5281/zenodo.25392937}{Open sets of periodic billiard trajectories on negatively curved surfaces},
+preprint, 2026.
+
+\bibitem{PP}
+V.~Petkov and G.~Popov,
+\href{https://www.numdam.org/item/AIHPA_1998__68_1_17_0/}{Semi-classical trace formula and clustering of eigenvalues for Schr\"odinger operators},
+\emph{Ann. Inst. H. Poincar\'e Phys. Th\'eor.} \textbf{68}
+(1998), no.~1, 17--83.
+
+\bibitem{Saf}
+Yu.~G.~Safarov,
+\doi{10.1070/IM1989v033n03ABEH000856}{Exact asymptotics of the spectrum of a boundary value problem, and periodic billiards},
+\emph{Math. USSR-Izv.} \textbf{33} (1989), no.~3, 553--573.
+
+\bibitem{SV}
+Yu.~Safarov and D.~Vassiliev,
+\doi{10.1090/mmono/155}{\emph{The Asymptotic Distribution of Eigenvalues of Partial Differential Operators}},
+Translations of Mathematical Monographs \textbf{155}, American
+Mathematical Society, Providence, RI, 1996.
+
+\bibitem{Bounds}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/curvature-thresholds-periodic-billiards-two-term-weyl-law-all-dimensions}{Curvature thresholds for periodic billiards and the two-term Weyl law in all dimensions},
+preprint, 2026.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\doi{10.5281/zenodo.25688439}{Spectral clusters and Weyl remainders in Riemannian billiards of variable curvature},
+preprint, 2026.
+
+\bibitem{Mag}
+P.~Wu and Q.~Peng,
+\doi{10.5281/zenodo.25669213}{The second Weyl term for magnetic billiards with mixed boundary conditions},
+preprint, 2026.
+
+\end{thebibliography}
+\end{document}
