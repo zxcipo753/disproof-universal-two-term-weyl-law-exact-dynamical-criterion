@@ -15,8 +15,8 @@ contact:
     given-names: Qian
     orcid: "https://orcid.org/0009-0009-2486-2485"
     email: "qianpeng@student.unimelb.edu.au"
-version: "1.0.1"
-date-released: "2026-12-28"
+version: "1.0.2"
+date-released: "2026-12-29"
 repository-code: https://github.com/zxcipo753/disproof-universal-two-term-weyl-law-exact-dynamical-criterion
 preferred-citation:
   type: unpublished

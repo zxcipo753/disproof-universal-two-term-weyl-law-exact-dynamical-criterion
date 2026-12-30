@@ -1,6 +1,6 @@
 # Counterexamples in every dimension and an exact dynamical criterion for two-term Weyl laws in Riemannian billiards
 
-**Qian Peng and Peiwei Wu** · First released December 28, 2026  
+**Qian Peng and Peiwei Wu** · First released December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Manuscript source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Deposit metadata](.zenodo.json)
