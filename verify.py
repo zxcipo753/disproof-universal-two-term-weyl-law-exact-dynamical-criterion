@@ -8,7 +8,7 @@ active when Python optimization is enabled.
 """
 from fractions import Fraction as Q
 from itertools import product
-from math import (acos, asin, cos, exp, expm1, fsum, isfinite, log, pi, sin, sqrt)
+from math import (acos, asin, cos, exp, expm1, fsum, factorial, isfinite, isqrt, pi, sin, sqrt)
 
 
 def require(ok, message):
@@ -255,7 +255,7 @@ def base_B(x):
 
 def check_radial():
     # Independently integrate the angle produced by the reconstructed
-    # metric in (7.2). Remove its lower square root using r^2=s^2+u^2.
+    # metric in Section 7. Remove its lower square root using r^2=s^2+u^2.
     errors = []
     for s in (0.04, 0.105, 0.19, 0.244, 0.267, 0.306, 0.32, 0.37, 0.7):
         recovered = 2*acos(s) + 2*s*fsum(
@@ -284,7 +284,7 @@ def check_cantor():
                 "fat Cantor mass balance")
         require(removed == Q(1, 2)*(1-Q(1, 2**n)), "finite measure formula")
     # A finite list exactly models the truncation. Check all adjacent
-    # digit increments independently against the gap integral in (7.3).
+    # digit increments independently against the gap integral in Section 7.
     size = 10
     q = [Q(1, 2**(n*n+3*n)) for n in range(1, size+1)]
     tails = [sum(q[j+1:], Q(0)) for j in range(size)]
@@ -324,25 +324,88 @@ def check_cantor():
           "Fourier product and recurrence")
 
 
-def check_decay_estimates():
-    # These checks illustrate the estimates in the almost-sure argument.
-    # They do not attempt to infer a Fourier limit from random samples.
-    log_r = lambda n: -6*n*sqrt(log(n+1))
-    require(exp(-6*sqrt(log(2))) < 0.01, "separation for random intervals")
-    costs = []
-    for n in (8, 80, 800, 8000, 80000, 800000):
-        ratio_bound = exp(log_r(n+1)-log_r(n))
-        require(2*ratio_bound/(1-ratio_bound) < 1, "tail dominance")
-        costs.append(-log_r(n+1)/(n*log(n)))
-    require(all(y < x for x, y in zip(costs, costs[1:])), "relative net cost")
-    # Test the independent-index tail vs. the net size in logarithms.
-    # The asymptotic regime can be extremely far beyond small samples.
-    n = 10**800
-    logn = log(n)
-    scaled_cost = 6*(1+1/n)*sqrt(log(n+2))/logn
-    scaled_loss = (log(2)+0.5*log(100))/logn
-    require(scaled_cost+scaled_loss < 0.20, "large-N logarithmic margin")
-    print("PASS  Separation and logarithmic net-cost inequalities")
+def check_coupled_gaps():
+    # Exact truncations of the three coupled gap arrays in Section 8.
+    size = 24
+    shared = [1+Q((11*n) % 17, 32) for n in range(1, size+1)]
+    require(all(1 <= x <= Q(3, 2) for x in shared), "shared draws")
+    rows = []
+    for power in (4, 2, 1):
+        def ceil_root(n):
+            a = n
+            for _ in range({1: 0, 2: 1, 4: 2}[power]):
+                a = isqrt(a)
+            return a + (a**power < n)
+        r = [Q(1, 64**n * ceil_root(factorial(n)))
+             for n in range(1, size+1)]
+        w = [a*b for a, b in zip(r, shared)]
+        q = [w[n]+sum(2**(j-n-1)*w[j] for j in range(n+1, size))
+             for n in range(size)]
+        for n in range(size):
+            require(q[n]-sum(q[n+1:]) == w[n], "inverse gap transform")
+            require(r[n] <= q[n] <= Q(3, 2)*Q(63, 62)*r[n] < 2*r[n],
+                    "conditional interval enclosure")
+            if n:
+                require(64*r[n] <= r[n-1], "factorial scale ratio")
+        rows.append((r, w))
+    for r, w in rows[1:]:
+        for n in range(size):
+            require(w[n]/rows[0][1][n] == r[n]/rows[0][0][n],
+                    "cancellation of the common gap factor")
+    print("PASS  Three coupled scales, 72 exact gap inversions and common ratios")
+
+
+def check_approximation_and_deletions():
+    # A finite pigeonhole search with q_j in [r_j, 2 r_j], r_j=16^(-j).
+    # Only finite box and tail inequalities are tested here.
+    def distance(x):
+        return min(x % 1, (-x) % 1)
+    for n in (1, 2, 3):
+        r_next = Q(1, 16**(n+1))
+        q = [Q(13+j, 12*16**j) for j in range(1, n+1)]
+        boxes = 1
+        while (2*(boxes+1))**n*r_next <= 1:
+            boxes += 1
+        seen = {}
+        for k in range(boxes**n+1):
+            cell = tuple(int(boxes*((k*x) % 1)) for x in q)
+            if cell in seen:
+                step = k-seen[cell]
+                break
+            seen[cell] = k
+        else:
+            raise ArithmeticError("pigeonhole search failed")
+        require(1 <= step <= boxes**n and
+                max(distance(step*x) for x in q) <= Q(1, boxes),
+                "simultaneous approximation")
+        require(step*2*r_next*Q(16, 15) <= Q(3, 2**n), "phase tail")
+    # In units of pi retain equality at the large-residue cutoff.
+    for l in range(1, 13):
+        xs = [Q(n, 48*l) for n in range(-103, 104)]
+        small = [x for x in xs if distance(x) <= Q(1, 2*l)]
+        energy = sum(distance(x)**2 for x in xs)
+        require(len(xs)-len(small) <= (2*l)**2*energy, "deletion count")
+        require(all(distance(l*x) == l*distance(x) for x in small),
+                "no wrap after deletion")
+        require(sum(distance(l*x)**2 for x in xs) >=
+                l*l*sum(distance(x)**2 for x in small), "retained energy")
+    print("PASS  Finite box recurrence, deletion counts and residue multiplication")
+
+
+def check_periodized_step():
+    # For a unit lattice the tent density (1-|s|)_+ has periodization one.
+    # This finite model checks signs and endpoints of the sawtooth identity.
+    def step(x, endpoint):
+        if x == 0:
+            return endpoint
+        return (1 if x < 0 else -1)*max(Q(0), 1-abs(x))**2/2
+    for n in range(97):
+        u = Q(n, 97)
+        for endpoint in (Q(-1, 2), Q(1, 2)):
+            value = sum(step(j-u, endpoint) for j in (-1, 0, 1, 2))
+            require(value == (Q(1, 2)-u if n else endpoint),
+                    "sawtooth orientation")
+    print("PASS  Exact periodized step and both one-sided endpoint conventions")
 
 
 def check_cluster_phases():
@@ -379,7 +442,9 @@ def main():
     check_abel_monomials()
     check_radial()
     check_cantor()
-    check_decay_estimates()
+    check_coupled_gaps()
+    check_approximation_and_deletions()
+    check_periodized_step()
     check_cluster_phases()
     print("All finite checks passed. The analytic proofs require mathematical review.")
 

@@ -2,8 +2,8 @@
   "title": "Counterexamples in every dimension and an exact dynamical criterion for two-term Weyl laws in Riemannian billiards",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
-  "publication_date": "2026-12-29",
+  "version": "1.0.1",
+  "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "In every dimension d ≥ 2, a connected real-analytic Riemannian billiard with sign-changing sectional curvature violates both the Dirichlet and the Neumann two-term Weyl laws. An open family returns after two transverse reflections and a positive-measure set of rays is nonperiodic. For any individual smooth metric, either two-term law holds if and only if the Fourier transform of the distribution of primitive periods tends to zero at infinity. The distribution uses Liouville measure on regular periodic states in the interior unit cosphere, including closed geodesics that miss the boundary. Two smooth strictly convex balls have the same positive-measure periodic collision set up to null sets and atomless primitive-period distributions. Both laws hold on one ball and fail on the other, where both spectra concentrate in common shrinking frequency windows.",
+  "description": "For compact smooth Riemannian manifolds with smooth boundary in dimension d ≥ 2, the Dirichlet and Neumann two-term Weyl laws are equivalent to Fourier decay of the Liouville distribution of primitive periods on the regular periodic set. We characterize equality in the sharp bounds for shrinking spectral windows and the normalized counting remainder. In every dimension a connected real-analytic billiard with sectional curvature of both signs has a positive measure of nonperiodic rays and violates both laws. Three smooth metrics on a strictly convex ball have exactly the same positive-flux set of periodic collision states and atomless primitive-period distributions. Both laws hold for one metric. For a second they fail although every shrinking window contains o(R^{d−1}) eigenfrequencies at frequency R. For the third both spectra attain the sharp mass bound in common shrinking windows. A scale criterion for random digit sums distinguishes these behaviors.",
   "keywords": [
     "Riemannian billiards",
     "two-term Weyl law",

@@ -42,41 +42,43 @@
 \title{Counterexamples in every dimension and an exact\\
 dynamical criterion for two-term Weyl laws\\
 in Riemannian billiards}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
-\date{December 29, 2026}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In every dimension $d\ge2$ we construct a connected real-analytic
-Riemannian billiard of sign-changing sectional curvature on which both
-the Dirichlet and the Neumann two-term Weyl laws fail. An open family
-returns after two transverse reflections, while the nonperiodic states
-have positive Liouville measure. Thus excluding globally Zoll billiards
-does not restore either law. For an individual smooth metric we prove
-that each law holds if and only if
-\[
- \lim_{R\to+\infty}\int_{\Per} e^{iR L(z)}\dd\nu(z)=0,
-\]
-where $\Per$ is the regular periodic set in the interior unit cosphere,
-$L$ is the primitive return time and $\nu$ is Liouville measure.
-Summing all repetitions removes the reflection and Maslov phases.
-Two smooth strictly convex balls illustrate the distinction between
-Fourier decay and absence of atoms. Their periodic collision sets agree
-up to null sets and have positive measure, yet only one ball satisfies
-the two laws.
+On a compact smooth Riemannian manifold of dimension $d\ge2$ with
+smooth boundary, the Dirichlet and Neumann two-term Weyl laws are
+equivalent. Each holds exactly when the Liouville distribution of
+primitive periods on the regular periodic set has Fourier transform
+tending to zero at infinity. We recover this decay from a trace in
+which different repetitions can cancel. In every dimension $d\ge2$
+both laws fail on a connected real-analytic billiard with sectional
+curvature of both signs and a set of nonperiodic rays of positive
+Liouville measure. In each dimension we
+also construct three smooth metrics on a ball with strictly convex
+boundary, the same periodic collision set of positive flux and
+atomless primitive-period distributions. Both laws hold for the
+first metric. Both fail for the second, although every frequency
+window of width $o(1)$ at $R$ contains $o(R^{d-1})$ eigenfrequencies.
+For the third, both laws fail and both spectra attain the sharp
+upper bound for the normalized mass of such windows along a
+common sequence.
 \end{abstract}
 
 \section{The second term and primitive periods}\label{sec:intro}
 
-Can periodic rays destroy the boundary term in the eigenvalue count
-even when a positive fraction of rays never close? If so, what
-property of the periodic rays decides whether the term survives?
-We answer the first question affirmatively even for real-analytic
-billiards. For the second, we record the first return to the same
-position \emph{and} direction, weighting each orbit by the time
-spent on it.
+A common period can concentrate many eigenfrequencies in a short
+interval. What happens if the periodic rays occupy positive volume
+but every single period occurs on a null set? We show that the
+boundary term can survive, fail through spectral concentration, or
+fail even in the absence of such concentration. The ordinary law is decided by the distribution of first
+returns to the same position \emph{and} direction. To study
+concentration we also keep track of the phase acquired during a
+circuit. All three outcomes occur on radial balls with identical
+sets of periodic collision states.
 
 Let $(M,g)$ be a compact smooth Riemannian manifold of dimension
 $d\ge2$ with smooth boundary. For $B=D$ or $N$ let $H_B=\sqrt{-\Delta_B}$,
@@ -107,8 +109,9 @@ In every dimension $d\ge2$ there is a compact connected real-analytic
 Riemannian billiard with two disjoint analytic boundary components
 and sectional curvature of both signs for which neither count
 satisfies \eqref{law}, even with $b_B$ replaced by any constant.
-An open set of states returns in time $2\pi$ after two transverse
-reflections. The regular nonperiodic set has positive Liouville measure.
+An open set of states has primitive period $2\pi$ with two transverse
+reflections. Almost every periodic state belongs to such a family.
+The regular nonperiodic set has positive Liouville measure.
 A free leg of a ray in the open family contains two conjugate points
 strictly between impacts.
 \end{theorem}
@@ -142,24 +145,54 @@ Corollary~\ref{cor:analytic}. In the smooth category the measure can
 be continuous, even though it is always carried by a set of Hausdorff
 dimension zero. Both outcomes of \eqref{criterion} are then possible.
 
-\begin{theorem}[Atomless periods]\label{thm:balls}
-In every dimension $d\ge2$ there are two smooth metrics on the unit ball,
-Euclidean in the same boundary collar, with strictly convex boundary,
-no trapped interior geodesics and radial sectional curvature of both
-signs. Their periodic sets on the outgoing collision section agree up
-to flux-null sets and have positive flux. For each metric every fixed
-positive time has a null fixed set and the periodic set has empty
-interior.
-
-Both laws hold for one metric. For the other, both fail and there are
-$c>0$, $R_j\to\infty$ and $\eta_j\downarrow0$ such that, simultaneously
-for $B=D,N$,
-\begin{equation}\label{windows}
- \#\{\lambda\in\operatorname{Spec} H_B:|\lambda-R_j|<\eta_j\}
- \ \ge\ cR_j^{d-1},
+To compare concentration on different tables, put
+\begin{equation}\label{capacity}
+ \mathcal C=(2\pi)^{1-d}\int_\Per \frac{\dd\nu(z)}{L(z)},\qquad
+ E_B(R)=\frac{N_B(R)-AR^d-b_BR^k}{R^k}\quad (R>0).
 \end{equation}
-with multiplicities counted.
+For any $R_j\to\infty$ and $\eta_j\downarrow0$, the number of
+eigenfrequencies in $[R_j-\eta_j,R_j+\eta_j]$, divided by $R_j^k$,
+has upper limit at most $\mathcal C$. Also
+$\limsup_{R\to\infty}|E_B(R)|\le\mathcal C/2$.
+Proposition~\ref{prop:sharp} characterizes equality in both bounds
+by the same phase condition. Both bounds are attained in
+Theorem~\ref{thm:example}.
+
+\begin{theorem}[Atomless periods]\label{thm:balls}
+In every dimension $d\ge2$ there are three smooth metrics on the
+unit ball, Euclidean in the same boundary collar, with strictly
+convex boundary, no trapped interior geodesics and radial sectional
+curvature of both signs. Their periodic sets on the outgoing
+collision section coincide exactly in the common collar coordinates
+and have positive flux. For each metric the periodic set has
+empty interior, $\mu$ has no atoms and every positive time has
+a null fixed set. The three metrics have the same $\mathcal C>0$.
+With $\rho_B=\dif N_B$, label the metrics by the following properties.
+\begin{enumerate}
+\item[\textup{(i)}] Both laws hold.
+\item[\textup{(ii)}] Both laws fail, yet for some $C_0<\infty$ and
+every bounded interval $I\subset\R$,
+\begin{equation}\label{diffuse}
+ \limsup_{R\to\infty} R^{-k}\rho_B(R+I)\le C_0 |I|
+ \qquad (B=D,N).
+\end{equation}
+In particular every window of width $o(1)$ contains $o(R^k)$
+eigenfrequencies at frequency $R$.
+\item[\textup{(iii)}] Both laws fail and there are common
+$R_j\to\infty$, $\eta_j\downarrow0$ with
+\begin{equation}\label{windows}
+ R_j^{-k}\rho_B\big((R_j-\eta_j,R_j+\eta_j)\big)\longrightarrow
+ \mathcal C\qquad (B=D,N).
+\end{equation}
+\end{enumerate}
 \end{theorem}
+
+The second ball separates two questions about the sharp count.
+Every limit of its normalized translated spectral measures has a
+bounded density that extends to an entire function, yet the measures
+do not converge to the Weyl density. The difference $N_N-N_D$ has
+the expected leading term on this ball. For the third ball
+the set of limit points of each $E_B$ is the full interval $[-\mathcal C/2,\mathcal C/2]$.
 
 \subsection{Antecedents and scope}
 
@@ -169,9 +202,15 @@ Ivrii \cite{Iv} proved the scalar two-term law under a measure-zero
 hypothesis. Safarov's two-sided asymptotics
 \cite[Theorem~1.2, (1.7) and \S5]{Saf} incorporate an oscillating
 correction from absolutely periodic states, with their periods and
-phases. See also Safarov and Vassiliev \cite{SV}. A family with a
-common period and phase produces synchronized jumps in that
-correction. For a varying period, the problem is to decide whether
+phases. Simple reflection suffices in that theorem, without a
+discreteness hypothesis on the periods. See also Safarov and
+Vassiliev \cite[\S1.7]{SV} and Filonov and Safarov
+\cite[Theorem~1.4 and Remark~2.3]{FS}. The size bound for $E_B$
+above follows from the amplitude of Safarov's sawtooth correction.
+A family with a common period and phase produces synchronized jumps
+in that correction. A continuous range of phases can instead erase
+the entire correction, as in Safarov's first-order perturbation on
+the three-sphere \cite[Example~6.1]{Saf}. For a varying period, the problem is to decide whether
 the oscillation disappears. Several primitive times can contribute
 at the same repeated time, and the corresponding coefficients can
 have opposite signs.
@@ -179,37 +218,42 @@ have opposite signs.
 There are classical examples of the geometric obstruction. Ivrii
 \cite[Example~8.3.9]{IvBook} describes reflection cells of rotational
 Zoll manifolds. Novitskii and Safarov
-\cite[Theorem~4.8 and \S6]{NS} fold a surface with a round belt
+\cite[Theorem~4.8 and \S6, item~7]{NS} fold a surface with a round belt
 to obtain both periodic and nonperiodic sets of positive measure in
-a nonquasianalytic class. The cubic profile with a smaller coefficient occurs in
-Kiyohara, Sabau and Shibuya \cite[\S6.2]{KSS}. Earlier examples of
+a nonquasianalytic class. The cubic profile with a smaller
+coefficient occurs in Kiyohara, Sabau and Shibuya
+\cite[\S6.2, (6.8)--(6.9)]{KSS}. Earlier examples of
 the authors include analytic negatively curved surfaces with
 coexisting dynamics \cite[Theorem~1]{PW}, globally periodic
 meridional halves and smooth strictly convex balls with spectral
 clusters \cite[Theorems~A and B]{WP}, and examples under separate
-curvature bounds \cite[Theorem~B]{Bounds}. The point of
-Theorem~\ref{thm:example} is the simultaneous imposition of
-analyticity, curvature of both signs, a reflected return patch and
-positive nonperiodic measure in every dimension. The conclusion
-concerns unrestricted Riemannian metrics. It leaves the Euclidean
-billiard question separate.
+curvature bounds \cite[Theorem~B]{Bounds}. The common-phase
+deduction for a periodic patch already appears in \cite{WP}. Theorem~\ref{thm:example}
+combines analyticity, curvature of both signs, a reflected return
+patch and positive nonperiodic measure in every dimension. The
+second wall leaves only one primitive period up to null sets.
+These are variable metrics. The examples do not concern the
+measure-zero assertion for domains in Euclidean space
+\cite[Conjecture~7.4.16]{IvBook}.
 
-A closely related Fourier test and a pair of atomless examples occur
-in the authors' work on planar semiclassical magnetic billiards
-\cite[Theorems~4 and 5]{Mag}. There the variable is the primitive
-action at fixed energy. Here the homogeneous scalar flow gives the
-positive geometric period in all dimensions. We give the measure
-argument in full, separating off the parts singular to every
-Rajchman measure, and realize both behaviors directly by Riemannian
-metrics. The comparisons with these earlier examples play no role
-as hypotheses in the proofs.
+The authors' semiclassical magnetic problem
+\cite[Theorems~4 and~5]{Mag} gives a Fourier test for positive
+primitive actions at fixed energy on planar domains, and two
+atomless examples. Lemma~\ref{lem:recover} uses the same observation
+about the real part of a geometric series. We isolate the part
+singular to every Rajchman measure before summing the repetitions. Here the primitive
+variable is length, and the criterion applies to the ordinary scalar
+Laplacian in every dimension. We also distinguish failure with and
+without concentration, using a transition in the Fourier behavior
+of random digit sums. None of the recent preprints is a hypothesis
+of the proofs.
 
 \subsection{How the criterion is proved}
 
 The geometry of Theorem~\ref{thm:example} is in
 Section~\ref{sec:analytic}. An obstacle placed far from a returning
 belt leaves the belt unchanged and supplies the nonperiodic states.
-For the spectral assertion we first calibrate short-time traces by
+For the spectral assertion we first determine short-time traces by
 finite propagation and the classical nonperiodic theorem
 (Section~\ref{sec:short}). We then calculate the leading trace in a
 translated frequency band. The reduction in time and one momentum
@@ -225,9 +269,20 @@ The trace still carries a factor $\gamma^m$ at the $m$th return.
 For instance, equally weighted eighth roots of unity cancel through
 the first seven repetitions. In Section~\ref{sec:remove} two limits
 of the same Laplace transform rule out cancellation at \emph{all}
-repetitions. Sections~\ref{sec:ball} and~\ref{sec:digits} then
-construct the two balls by prescribing the angular advance on the
-gaps of a Cantor set. The localized perturbation argument used at
+repetitions. For concentration we instead retain the phase. A limit of
+the translated spectrum is a mixture of equally spaced point masses
+and a constant density. Full concentration requires every periodic
+component of the mixture to place a point at the same frequency.
+
+Sections~\ref{sec:ball} and~\ref{sec:digits} prescribe the angular
+advance on the gaps of a Cantor set. The gap integrals make the
+primitive period an affine function of a sum of independent signs.
+For random gap integrals of order $64^{-n}(n!)^{-a}$ the dividing
+exponent is $a=1/2$. There, simultaneous approximation prevents
+decay, but a volume estimate still prevents concentration even
+after deleting any fixed number of digits. Rational ratios between
+corresponding gap integrals keep the periodic collision sets
+identical, down to the exceptional rational angles. The localized perturbation argument used at
 short times is proved in Appendix~\ref{sec:perturb}, including a
 simultaneous version for finite-dimensional families.
 
@@ -418,7 +473,14 @@ belt. On an open set of angular great circles the first component
 has two simple zeros per revolution. Thus a full turn gives two
 transverse reflections without visiting the obstacle. A smaller
 open patch has both normal speeds bounded away from zero. This
-argument works for every allowed obstacle. Figure~\ref{fig:belt}
+argument works for every allowed obstacle. For $0<s<1$ the pair
+$(r,\dot r)$ makes one circuit in time $2\pi$, with strict
+monotonicity of $r$ on each half. Folding does not change that
+pair, so the period cannot shorten. In fact every regular ray
+missing the obstacle with $0<s<1$ has this description, since
+$\omega_1$ starts nonzero in the interior and has precisely two
+simple zeros along its great circle. The cases $s=0,1$ are null.
+Figure~\ref{fig:belt}
 shows one orbit in a two-dimensional section.
 
 \begin{figure}[tb]
@@ -455,7 +517,8 @@ perturbation. Both reflected legs stay in the indicated belt.}\label{fig:belt}
 \subsection{Choosing the second wall}\label{sec:wall}
 
 We show that one can choose an analytic obstacle for which almost
-every regular ray meeting it is nonperiodic. For smooth variations on an open part of a wall the same proof
+every regular ray meeting it is nonperiodic. For smooth variations
+on an open part of a wall the same proof
 applies to rays hitting that part, using a dense family of
 compactly supported smooth variations there.
 
@@ -485,9 +548,9 @@ graph and branch partition its fixed set by the equality pattern of
 the finite list of labels. At almost every point of each piece,
 coincident labels have equal differentials by the density argument.
 Each label map is a submersion, being local propagation to the
-collision section followed by projection to the base. Choose a smooth
-$h$ zero at all the labels with nonzero differential at one distinct
-label and zero differential at the others. At the chosen site the
+collision section followed by projection to the base. Choose a function
+$h$ vanishing at all labels, with nonzero differential at one
+distinct label and zero differential at the others. At the chosen site the
 coefficients $2c_j\beta$ have the same sign and the differentials
 of the labels agree. Thus $\dif_z V_h\ne0$ and \eqref{wallvariation}
 gives $\dot P\ne0$. This holds at almost every fixed point of every
@@ -499,11 +562,11 @@ $\sum_j a_j u_jp_j$ with independent uniform $u_j\in[-1,1]$.
 Choose $a_j>0$ small enough for uniform absolute convergence on a
 fixed complex neighborhood of the sphere and for the graphs to stay
 in the specified neighborhood in $C^2$. The series defines analytic
-graphs. Polynomials approximate smooth functions with their first
-derivatives, by smooth extension, Gaussian convolution and Taylor
-approximation on a box. Thus the nonzero variation just found
-persists for some single coordinate of the series, by linearity
-and continuity in $C^1$.
+graphs. In fact $h$ above can be polynomial. For the selected
+label $x_*$ multiply a linear function vanishing at $x_*$ with
+nonzero tangential differential there by
+$\prod_{x_i\ne x_*}|x-x_i|^2$. By linearity some single monomial
+then gives a nonzero variation.
 
 Use countably many branch charts in graph and section variables.
 Where one displacement component has nonzero derivative in $u_j$,
@@ -515,7 +578,10 @@ continuity of the coordinate derivatives. The outgoing obstacle
 section has positive flux and a relatively compact transverse patch
 suspends for a common positive time. For almost every graph this
 supplies positive nonperiodic Liouville measure. Fix one such graph.
-This is an existence argument for the shape of the obstacle.
+Thus, up to a null set, the periodic states are exactly those
+missing the obstacle. Each regular circuit missing it has positive
+clearance by compactness, so its nearby circuits miss it as well.
+In particular $\mu=\nu(\Per)\delta_{2\pi}$.
 
 \subsection{A conjugate pair in a single flight}\label{sec:conjugate}
 
@@ -573,10 +639,23 @@ In particular
 \end{proposition}
 
 \begin{proof}
-We use the following classical input for the smooth scalar problems.
-If singular and regular periodic states are null, then \eqref{law}
-holds \cite{Iv,Saf}. We also use the local perturbation result proved
-independently in Proposition~\ref{prop:prev}. Given finitely many
+The classical input is the nonperiodic two-term law
+\cite{Iv,IvBook,Saf}. Here is one precise way to apply it. The two
+scalar Laplacians are self-adjoint, semibounded and regularly
+elliptic. In boundary normal coordinates the unit equation for the
+principal symbol is $\xi_n^2+|\xi'|^2=1$. At transverse incidence
+there is exactly one outgoing root. This is simple reflection in
+\cite[Theorem~1.2 and \S5]{Saf}. That theorem requires no discreteness
+of the periods or finite order of contact at tangency. Section~\ref{sec:regular}
+discards the exceptional rays. If the regular periodic set is null,
+the correction in \cite[(1.7)]{Saf} vanishes. Letting the fixed
+frequency displacement there tend to zero after the high-frequency
+limit gives \eqref{law}. The half-space reflection coefficient is
+$\epsilon_B$ and the boundary coefficient is $\epsilon_B c_k/4$
+per unit area. See also \cite[Theorem~7.4.14]{IvBook}.
+
+We use the local perturbation result of Proposition~\ref{prop:prev}.
+Given finitely many
 metrics and an open $O\subset M^\circ$, there are arbitrarily small
 common smooth conformal perturbations flat off $O$ making the periodic
 states entering $O$ null for each metric.
@@ -687,17 +766,24 @@ unintegrated until the last step.
 Fix a horizon larger than $\sigma$ and the support radius of $\psi$.
 Retain states with regular propagation up to that horizon in both
 directions, with endpoints in the interior, and discard the null
-exceptional set of Lemma~\ref{lem:flat}. The retained states have
-full measure. At each of their returns the homogeneous canonical
+exceptional set of Lemma~\ref{lem:flat}. The endpoint restriction
+removes a null set by flow boxes at
+transverse impacts. The retained states have full measure. At each
+of their returns the homogeneous canonical
 graph has the tangent space of the identity graph.
 
-We recall the precise local wave calculus used below
-\cite{GM,Hor,JSS}. Use half-densities and write $U(t)=e^{-itH_B}$.
-For compact interior input localized to a regular tube with finitely
-many transverse hits, and output in the interior, the propagated
-kernel has the homogeneous graph of billiard flow. In a chart where
-the final position $x$ and the initial covector $\xi$ parametrize the
-graph, its local representation modulo smooth kernels is
+Use half-densities and write $U(t)=e^{-itH_B}$. We use the local
+wave calculus of \cite{GM,Hor}, in the form of
+\cite[Theorem~5.1, Remark~5.2 and Lemma~5.3(iii)]{JSS} with no
+transmission interface. Assumption~3.1 there follows from
+Section~\ref{sec:regular}. Both kernel cutoffs are interior, and
+the input cone follows a regular tube with finitely many transverse
+hits in either time direction. For the trace one may insert a
+compactly supported interior output multiplier equal to one on
+both base projections of the input cutoff's kernel support. Thus
+only the homogeneous graph of the corresponding billiard segment
+occurs locally. In a chart where the final position $x$ and the
+initial covector $\xi$ parametrize the graph, its local representation modulo smooth kernels is
 \begin{equation}\label{kernel}
  (2\pi)^{-d}\int e^{i(S(t,x,\xi)-y\cdot\xi)}a(t,x,\xi)\dd\xi .
 \end{equation}
@@ -736,7 +822,15 @@ $S_{x\xi}=I$ and $S_{xx}=S_{\xi\xi}=0$ there. Define $\gamma_B(z)$
 as the leading coefficient for the uncut primitive return relative
 to the identity symbol. It is intrinsic since input and output
 coordinate changes cancel on this tangent graph. The countable
-return charts give measurability. In composing two return charts,
+return charts give measurability. We will also use the return symbol at
+individual regular returns with identity differential. It varies
+continuously along any smooth family of such returns, including
+families of metrics. Indeed the same finite chain of phase charts
+works locally in the parameter, with nondegenerate transition
+Hessians of locally constant signature. Since $\Gamma$ is finite
+the symbol is constant along every such path.
+
+In composing two return charts,
 the stationary Hessian in the intermediate position and momentum
 at the point is
 \[
@@ -802,8 +896,10 @@ cutoff. On the remaining compact range the chart contributes
 \end{equation}
 where $a_0$ includes all cutoffs and the input symbol.
 
-The critical set of $t_*$ consists precisely of returns in the
-chart. Indeed, differentiating \eqref{saddle} shows that $\dif t_*=0$
+Before taking the critical set, $(x,\theta)$ mixes the final
+position and the initial covector. It need not describe the input
+state. The critical set of $t_*$ consists precisely of returns in
+the chart. Indeed, differentiating \eqref{saddle} shows that $\dif t_*=0$
 exactly when the spatial and momentum differential of $F$ vanishes
 on the tangent space to the unit shell. Its radial derivative
 already vanishes by homogeneity and $F=0$. Thus $S_\xi=x$ and
@@ -839,8 +935,9 @@ proof of Proposition~\ref{prop:short} we have
 \end{equation}
 Indeed, majorize the band by $h(\lambda_j-R)$ and expand $D_0^*D_0$.
 Use \eqref{short1} for the identity and the localized formula for
-the other terms. Only the zero mode contributes in the short time interval. Crucially $h$ is independent
-of $Q$.
+the other terms. Only time zero contributes on this interval. We fix $h$ before
+choosing $Q$ and take the high-frequency limit for each fixed
+cutoff. No symbol bound uniform in $\delta$ is needed.
 
 Cauchy--Schwarz with \eqref{band} and \eqref{discard} bounds the
 limsup cost of replacing $Q$ by $I$ in \eqref{pairing} by
@@ -1033,17 +1130,98 @@ Equation~\eqref{band} and Schwartz approximation as in
 \eqref{test} extend the convergence to compactly supported
 continuous tests.
 
-The mass at zero in \eqref{comb} is
-$(2\pi)^{-d}\int_{\{u=1\}}(2\pi/t)\dd\kappa$. Thus windows as in
-\eqref{windows} for a fixed condition exist exactly when some
-subsequential limit has $\kappa\{u=1\}>0$. For necessity bound the
-window masses from above using fixed closed intervals about zero,
-then shrink the intervals. For sufficiency use the lower bound
-for open intervals of radii $1/j$ and choose a diagonal subsequence.
-If two limits along the same sequence have a positive atom at zero,
-this selection works simultaneously for both. No quantitative rate
-of contraction follows.
+We now use both parts of the limit. Its atom at zero controls
+shrinking windows. Integrating the same limit against a smoothed
+step controls the ordinary remainder.
 
+\begin{proposition}[Sharp concentration and the remainder]\label{prop:sharp}
+Fix $B$. For every $R_j\to\infty$ and $\eta_j\downarrow0$,
+\begin{equation}\label{sharpbound}
+ \begin{split}
+ \limsup_j R_j^{-k}\rho([R_j-\eta_j,R_j+\eta_j])&\le\mathcal C,\\
+ \limsup_{R\to\infty}|E_B(R)|&\le\mathcal C/2 .
+ \end{split}
+\end{equation}
+Equality in either bound (for some choice of windows in the first)
+is equivalent to the existence of $R_j\to\infty$ with
+\begin{equation}\label{lock}
+ \int_\Per |\gamma_B(z)e^{iR_jL(z)}-1|^2\dd\nu(z)\longrightarrow0.
+\end{equation}
+In that case the limit points of $E_B$ fill
+$[-\mathcal C/2,\mathcal C/2]$, and the first bound is attained
+even for open windows. If \eqref{lock} holds along the same sequence
+for $D$ and $N$, the attaining windows may be taken common to both.
+\end{proposition}
+
+\begin{proof}
+Work on a subsequence with phase limit $\kappa$, and call the
+measure in \eqref{comb} $\rho_\infty$. Its mass at zero is
+\[
+ (2\pi)^{1-d}\int_{\{u=1\}}t^{-1}\dd\kappa(t,u)
+ \ \le\ \mathcal C.
+\]
+Enclose shrinking windows in a fixed closed interval about zero
+and then shrink that interval. Conversely, open intervals of
+radii $1/j$ give the matching lower bound by diagonal selection
+along the subsequence. Thus a positive limiting normalized mass
+in shrinking windows is possible precisely when some phase limit
+charges $u=1$. To obtain the full upper bound, take a subsequence
+realizing the limsup before extracting the phase limit. Equality requires
+$\kappa$ to be carried by $u=1$, since its first marginal is $\mu$
+and $t^{-1}>0$. This is precisely \eqref{lock} on the subsequence.
+Under \eqref{lock} the diagonal selection gives the full mass.
+For two spectra one may impose both lower bounds at each step.
+
+Take $\eta$ in \eqref{short2} real and define
+\[
+ G(s)=\mathbf1_{\{s\le0\}}-\int_{-\infty}^{-s}\eta(v)\dd v .
+\]
+Then $E_B(R)=\int G\dd\rho_R+o(1)$ by \eqref{short2}. The function
+$G$ is odd away from zero, is rapidly decreasing at both ends and
+has one-sided limits $1/2,-1/2$ at zero. By \eqref{band} the tails
+of these integrals are uniformly negligible. Hence every limit of
+$E_B$ along the subsequence lies between the integrals against
+$\rho_\infty$ obtained by giving $G(0)$ the values $-1/2$ and $1/2$.
+This follows by upper and lower semicontinuity on compact sets,
+using a continuous cutoff before passing to the limit.
+
+The constant density in \eqref{comb} integrates to zero against $G$.
+For $0<\phi<2\pi$ the contribution of a single progression before
+the factor $(2\pi)^{-d}$ is
+\begin{equation}\label{saw}
+ \frac{2\pi}{t}\sum_{j\in\Z}G\left(\frac{2\pi j-\phi}{t}\right)
+     =\frac{\pi-\phi}{t}.
+\end{equation}
+Indeed it vanishes at $\pi$ by oddness. Its derivative is $-1/t$,
+since $G'=\eta$ off zero and the periodization of $\eta$ with
+weight $2\pi/t$ is one by Fourier support in $(-\ell,\ell)$.
+At $u=1$ the two endpoint values give $\pm\pi/t$. The unit-interval
+bound after \eqref{comb} justifies integration in $\kappa$.
+This proves the second inequality, strictly for any subsequential
+limit whose $\kappa$ gives positive mass to $u\ne1$.
+
+Finally an attaining open window forces a rise of at least
+$\mathcal C-o(1)$ in $E_B$ between its endpoints. The polynomial
+terms change by $o(R_j^k)$ there and the normalization ratios
+tend to one. Thus both endpoints of the asserted range occur as
+limits. Since $E_B$ has no downward jumps, each intermediate value
+is crossed on the way from a high value to a later low one. This
+also covers the degenerate case by \eqref{sharpbound} if $\mu=0$.
+\end{proof}
+
+\paragraph{The analytic example.}
+Without the obstacle, all interior states of the folded sphere
+return in time $2\pi$. Indeed meridians and equatorial rays also
+cross the mirror transversely twice, and the return follows by
+continuity from $0<s<1$. Thus the time-$2\pi$ map is the identity.
+Its symbol is constant on the connected interior unit cosphere
+by Section~\ref{sec:trace}, and agrees for $D$ and $N$ by the even
+number of hits. For rays missing the obstacle the same local
+transport computes the symbol after the obstacle is inserted.
+Since $\mu=\nu(\Per)\delta_{2\pi}$, writing $\gamma$ for this common
+phase and taking $2\pi R_j=2\pi j-\arg\gamma$ gives \eqref{lock}
+with zero integrand almost everywhere. Here
+$\mathcal C=(2\pi)^{-d}\nu(\Per)$.
 
 \section{Prescribing the primitive times on a ball}\label{sec:ball}
 
@@ -1215,95 +1393,319 @@ above and below by positive constants on $C$. Thus $\mu$ and the
 affine image of the fair digit law are mutually absolutely continuous.
 By Lemma~\ref{lem:band} their decay properties coincide. Both
 are atomless by injectivity. For each fixed $t>0$ a return requires
-$L=t/m$ for some $m\ge1$, a null event. This proves the common
-geometric assertions of Theorem~\ref{thm:balls}.
+$L=t/m$ for some $m\ge1$, a null event. As $L=2\T$ on $C$,
+\begin{equation}\label{commonmass}
+ \mathcal C=\frac{|S^{d-1}|\,|S^{d-2}|}{2(2\pi)^{d-1}}
+                 \int_C s^{d-2}\dd s .
+\end{equation}
+The common set of periodic momenta thus far is specified up to
+null sets. Section~\ref{sec:digits} will arrange equality at every
+momentum, including those outside $C$.
 
-\section{Two atomless distributions with opposite outcomes}\label{sec:digits}
+\paragraph{The phase on the Cantor set.}
+All the primitive returns over $C$ have a single common symbol
+$\gamma$ for both boundary conditions. To see why it cannot vary
+from one Cantor cylinder to another, decrease $\eps$ to zero.
+Fix a wall point, tangential direction and $s\in C$, and start a
+short time after the collision in the common collar. Throughout
+the deformation, the return with two reflections has identity
+differential since $\Theta=\pi$ and $\Theta'=0$ there, and
+$\T'=s\Theta'$. The symbol stays constant by the local argument
+in Section~\ref{sec:trace}. At $\eps=0$ the entire interval
+$0<s<\sqrt h$ has these returns, so one can now vary $s$ through
+the gaps. Orthogonal isometries act transitively on ordered
+orthonormal pairs, including the two orientations in dimension two.
+Moving the starting point along either open leg also preserves
+the symbol by continuity, and the second leg starts at another
+such collision. Finally $(-1)^2=1$. This proves the assertion.
 
-For independent fair digits the Fourier transform of the sum in
-\eqref{digits} is
+\section{Three spectral behaviors on the same periodic set}\label{sec:digits}
+
+With normalized Lebesgue measure on $C$, write
+$Y=\sum_{n\ge1}\varepsilon_n q_n$. Independence gives
 \begin{equation}\label{product}
- \mathbb E\exp\left(it\sum_n\varepsilon_n q_n\right)
-       =\prod_{n\ge1}\cos(tq_n).
+ \mathbb E e^{itY}=\prod_{n\ge1}\cos(tq_n).
 \end{equation}
-Absolute summability justifies the limit of the finite products.
-We need choices compatible with the rapid decrease in
-\eqref{separation}. The existence of Rajchman measures on very small
-Cantor sets is classical \cite{Bluhm}. Here the coefficients must
-also give the prescribed smooth interpolation on $C$.
+Absolute summability justifies the limit. We use this formula
+twice, first to decide Fourier decay, then to control all weak
+limits of $e^{itY}$ on the circle. A nonzero limiting Fourier
+coefficient need not come from an atom.
 
-\subsection{Failure with simultaneous clusters}
+\subsection{A scale criterion for the digit sums}
 
-Choose $b_n=n^2+3n$ and $q_n=2^{-b_n}$. Successive ratios are
-$2^{-2n-4}$, so \eqref{separation} holds. At $t_N=2\pi/q_N$
-the first $N$ factors of \eqref{product} equal one and the tail
-phase has modulus at most $2\pi\sum_{j>N}q_j/q_N\to0$ uniformly
-in the digits. Consequently the transform of $\mu$ at
-$R_N=t_N/\eps$ tends in modulus to its full mass, even with the
-weight in \eqref{mass}. Theorem~\ref{thm:test} rules out both laws.
+Let $r_n>0$ satisfy $r_{n+1}\le r_n/16$ and $4^{mn}r_n\to0$ for
+every integer $m\ge1$. Choose $q_n\in[r_n,2r_n]$. These choices
+always satisfy \eqref{separation}. Set
+\begin{equation}\label{scale}
+ \Lambda=\liminf_{N\to\infty}\sqrt N\, r_{N+1}^{1/N}.
+\end{equation}
+The significance of $\sqrt N$ is that a product of $N$ cosines
+can stay appreciable if their arguments are within $O(N^{-1/2})$
+of $\pi\Z$. The number of trials before the next digit intervenes
+is of order $1/r_{N+1}$.
 
-To obtain the same narrow windows for both spectra we choose the
-scale $\eps$. On $C$ the angle is fixed at $\pi$, so \eqref{period}
-gives $L_0=A_0+\eps A_1$ with $A_0>0$. Put $j_n=n\bmod 8$ in
-$\{0,\ldots,7\}$ and prescribe
+For comparison, Baker, Koivusalo, Troscheit and Zhang
+\cite[Theorem~3]{BKTZ} prove almost sure power decay when the
+coefficients are successive products of independent uniform
+contractions from a fixed interval. Here the coefficients shrink
+faster than exponentially. We allow dependence and need estimates
+even when the Fourier transform does not decay.
+
+\begin{proposition}\label{prop:digits}
+If $\Lambda<\infty$, the law of $Y$ is non-Rajchman for every
+choice of the coefficients. If $\Lambda=0$, there are integers
+$n_j\to\infty$ with $e^{2\pi i n_jY}\to1$ in $L^2$.
+
+Now allow random coefficients. Suppose that given all later
+coefficients, the conditional law of $q_n$ has Lebesgue density
+bounded by $C_*/r_n$ on $[r_n,2r_n]$, with a common constant $C_*$.
+Almost surely the following assertions hold.
+\begin{enumerate}
+\item[\textup{(a)}] If $\Lambda=\infty$, the law of $Y$ is Rajchman.
+\item[\textup{(b)}] If $\Lambda>0$, all weak limits as $|t|\to\infty$
+of the laws of $e^{itY}$ have densities bounded by a common
+constant with respect to normalized Haar measure. The same bound
+holds conditional on any fixed finite prefix of signs.
+\end{enumerate}
+\end{proposition}
+
+Here and below the random choice of the coefficients is made once.
+The laws and the $L^2$ norm in the proposition concern only the
+signs, with the coefficients fixed.
+
+\begin{proof}
+First suppose $\Lambda<\infty$ and take a subsequence realizing
+the lower limit in \eqref{scale}.
+Put $P_N=\lfloor r_{N+1}^{-1/N}/2\rfloor$, which tends to infinity.
+Dividing the unit $N$-cube into $P_N^N$ equal boxes and comparing
+the first $P_N^N+1$ multiples of $(q_1,\ldots,q_N)$ modulo one
+gives an integer $1\le n_N\le P_N^N$ with
+\[
+ \max_{j\le N}\operatorname{dist}(n_Nq_j,\Z)\le P_N^{-1},
+ \qquad n_N\sum_{j>N}q_j\le 3\cdot 2^{-N}.
+\]
+Necessarily $n_N\to\infty$, for a recurring integer $n$ would have
+$nq_j\in\Z$ for every $j$, impossible since $q_j\downarrow0$.
+At $t=2\pi n_N$ the first $N$ factors in \eqref{product} have
+product at least $\exp(-C N/P_N^2)$ for large $N$, by the quadratic
+bound on $-\log\cos x$ near zero. The tail phase tends uniformly
+to zero. Now $N/P_N^2$ is bounded and tends to zero if $\Lambda=0$.
+In the latter case use
+$\mathbb E|e^{itY}-1|^2=2-2\operatorname{Re}\mathbb E e^{itY}$.
+
+\paragraph{A bound stable under deletion of digits.}
+Write $d_\pi(x)=\operatorname{dist}(x,\pi\Z)$ and
+$J_N=[1/r_N,1/r_{N+1}]$. If $\Lambda>0$, there is a $\delta>0$
+such that almost surely, for every fixed integer $b\ge0$ and
+all sufficiently large $N$ depending on $b$ and the realization,
+\begin{equation}\label{delete}
+ \sum_{\substack{j\le N\\j\notin F}}d_\pi(tq_j)^2\ge\delta^2
+ \quad(t\in J_N,\ F\subset\{1,\ldots,N\},\ |F|\le b).
+\end{equation}
+If $\Lambda=\infty$, this holds simultaneously for all positive
+integer $\delta$.
+
+At fixed $t\in J_N$ and $j\le N$, the centered residue of $tq_j$
+modulo $\pi$, conditional on all later coefficients, has density
+at most $2C_*$. Indeed an interval of length $tr_j\ge1$ covers
+each residue at most $1+tr_j/\pi$ times. For the $p=N-|F|$
+remaining indices the joint density is bounded by $(2C_*)^p$.
+For rectangles, condition first at the smallest remaining index,
+bound that factor, and iterate. The bound extends to Borel sets.
+The probability that the norm of these residues is at most
+$2\delta$ is therefore at most $(C\delta/\sqrt p)^p$ by the
+volume of a $p$-ball. The norm of
+the vector of distances is Lipschitz in $t$ with constant at most
+$2(\sum_j r_j^2)^{1/2}$. A deterministic net on $J_N$ of mesh
+small enough to cost at most $\delta$ therefore needs at most
+$C_{\delta,r}/r_{N+1}$ points for large $N$. Taking the union
+over the net and all deletions, the failure probability is at most
+\[
+ C_{\delta,r,b}\,N^{2b}\,
+ \left(\frac{C'\delta}{\sqrt N\,r_{N+1}^{1/N}}\right)^N .
+\]
+Here $C'$ depends only on $C_*$, since $(N/p)^{p/2}\le e^{b/2}$ and the
+lost $|F|$ factors cost at most $C_{\delta,b} N^{b/2}$.
+Take $C'\delta<\Lambda/2$ when $\Lambda$ is finite and positive.
+Summability, Borel--Cantelli and countable intersection give
+\eqref{delete}. It holds also on $-J_N$ by symmetry. As
+$|\cos x|\le\exp(-d_\pi(x)^2/2)$, arbitrary integer $\delta$
+already proves (a).
+
+\paragraph{Densities at the critical scale.}
+Fix a realization satisfying \eqref{delete}, a prefix of length
+$p_0\ge0$, and a sequence $|t_i|\to\infty$ giving a weak limit
+$\lambda$ of the conditional circle laws. Put
+\[
+ D_i(m)=\sum_{j>p_0} d_\pi(mt_iq_j)^2,\qquad
+ H=\{m\in\Z:\sup_i D_i(m)<\infty\}.
+\]
+Each sum is finite. Subadditivity of $d_\pi$ and the triangle
+inequality in $\ell^2$ make $H$ a subgroup. The absolute value of
+the $m$th coefficient before passage to the limit is at most
+$\exp(-D_i(m)/2)$, so a nonzero limiting coefficient requires
+$m\in H$. If $H=\{0\}$ the limit is Haar.
+
+Otherwise write $H=m_0\Z$, $m_0>0$. Fix an integer $l\ge1$.
+Delete the prefix and all indices $j>p_0$ for which
+$d_\pi(m_0t_iq_j)>\pi/(2l)$. Their total number is at most
+$p_0+(2l/\pi)^2\sup_i D_i(m_0)$, independently of $i$. On every
+remaining index the distance is multiplied by $l$ when the
+argument is multiplied by $l$. Apply \eqref{delete} at
+$|m_0t_i|$, with the corresponding $N$ and with the deleted
+indices restricted to $j\le N$. This gives
+\[
+ \liminf_i D_i(lm_0)\ge l^2\delta^2,\qquad
+ |\widehat\lambda(\pm lm_0)|\le e^{-l^2\delta^2/2}.
+\]
+The Fourier series is absolutely convergent with sum of moduli
+bounded by $K=1+2\sum_{l\ge1}e^{-l^2\delta^2/2}$, independent of
+the subgroup, sequence and prefix. Uniqueness of Fourier
+coefficients proves (b).
+\end{proof}
+
+\subsection{From circle laws to spectra}
+
+To keep all the periodic points, including those off $C$, we
+couple the three choices at the level of the gaps. For $a=1/4,1/2,1$ take the rational scales
+and random gap integrals
+\[
+ r_n(a)=\frac{64^{-n}}{\lceil(n!)^a\rceil},\qquad
+ w_n(a)=r_n(a)U_n ,
+\]
+where the $U_n$ are independent uniform variables on $[1,3/2]$,
+the same for all three metrics. Suppressing $a$, put
+\begin{equation}\label{fromgaps}
+ q_n=w_n+\sum_{j>n}2^{j-n-1}w_j .
+\end{equation}
+Indeed $q_n-\sum_{j>n}q_j=w_n$ by summing the geometric
+multiplicities. Since $r_{n+1}/r_n\le1/64$, we have
+$r_n\le q_n\le (3/2)(1+1/62)r_n<2r_n$. Given the later $U_j$,
+$q_n$ is uniform on a translated interval of length $r_n/2$.
+This gives the required conditional density bound also given
+the later $q_j$. Fix a draw for which Proposition~\ref{prop:digits}
+holds for all three sequences.
+
+Choose the same sufficiently small $\eps>0$ throughout, subject
+to a further choice below. On a level $n$ gap the three deviations
+$\Theta(s)-\pi$ are in the ratios of the $w_n(a)$ by \eqref{gap}.
+The common factor $U_n$ cancels in the ratios. They are nonzero
+rationals, so the three values of
+$\Theta(s)/(2\pi)$ are either all rational or all irrational.
+Elsewhere the angles agree, and the meridians $s=0$ are periodic
+for all three metrics. This proves exact equality
+of the sets in Theorem~\ref{thm:balls}. The least periods off $C$
+need not agree.
+
+Stirling's formula gives
+$\sqrt N\,r_{N+1}^{1/N}\sim e^a N^{1/2-a}/64$.
+For $a=1/4$ we obtain
+Theorem~\ref{thm:balls}\textup{(i)} by Proposition~\ref{prop:digits},
+\eqref{mass} and Theorem~\ref{thm:test}. For the classical
+existence of Rajchman measures on small Cantor sets see \cite{Bluhm}.
+
+At $a=1/2$ the period distribution is non-Rajchman by the first
+part of Proposition~\ref{prop:digits} and mutual absolute continuity
+in \eqref{mass}. Thus both laws fail. For the same draw we now
+use part (b). The frequency of a point in \eqref{comb} depends on both
+the period and the angle, so a bound for the marginal angle alone
+would not suffice.
+
+We show in fact that every limit has a density extending to an
+entire function. Let $P$ denote fair product measure on the sign
+space. Along a sequence $R_i\to\infty$ giving a phase limit $\kappa$,
+pass to a subsequence on which $\gamma e^{iR_iL_0}$ converges and
+the joint laws of
+\[
+  (\omega,e^{-iR_i\eps Y(\omega)})\quad\text{under }P,\qquad
+  \omega=(\varepsilon_n)_{n\ge1}
+\]
+converge. For $t_i=-R_i\eps$ the subgroup $H$ in the proof of
+Proposition~\ref{prop:digits} is the same for every prefix, since
+deleting finitely many terms changes $D_i(m)$ by a bounded amount.
+Put $b_0=1$, $b_m=0$ off $H$ and, if $H=m_0\Z$ with $m_0>0$,
+$b_{lm_0}=\exp(-l^2\delta^2/2)$.
+
+For each integer $m$ define $\kappa_m$ by
+$\int f\dd\kappa_m=\int f(t)u^m\dd\kappa(t,u)$. Then
+\[
+ |\kappa_m|\le b_m\mu .
+\]
+Indeed each prefix cylinder is clopen, so the conditional circle
+laws converge along the same subsequence. Their limiting $m$th
+coefficients have modulus at most $b_m$. By summing over disjoint
+cylinders, a test $g$ of the signs thus bounds the absolute value
+of the limiting weighted coefficient by $b_m\int|g|\dd P$, first
+for cylinder functions and then by uniform approximation for
+continuous $g$. Apply this to $f(L)$ times the density in
+\eqref{mass} relative to $P$. This weight is continuous since
+nested cylinders shrink to points and $\T$ is smooth on $C$.
+The limiting rotation has modulus one, proving the bound.
+
+It follows from \eqref{trace} that the limiting spectral density is
+\[
+ \frac{1}{(2\pi)^d}\left(\nu(X)+
+      \sum_{m\ne0}\int e^{imts}\dd\kappa_m(t)\right).
+\]
+Indeed testing gives exactly the Fourier factors $\psi(mt)$.
+The periods on $C$ are bounded, so the Gaussian estimate on the
+multiples of $m_0$ gives locally uniform convergence for complex $s$.
+On the real axis the density is bounded by
+$(2\pi)^{-d}(\nu(X\setminus\Per)+K\nu(\Per))$, uniformly in the limit.
+Applying the upper bound for a closed interval along a subsequence
+realizing the upper limit proves \eqref{diffuse}. Enclosing a
+shrinking window in each fixed $[-h,h]$ and then taking $h\downarrow0$
+proves the last claim in \textup{(ii)}.
+
+There is a further consequence for this metric. Since the return
+phases agree, on every subsequence with a phase limit the two
+translated spectra have the same limit \eqref{comb}. It has no
+atom at zero, so the integrals of the function $G$ in the proof
+of Proposition~\ref{prop:sharp} also have the same limit. By
+subsequence compactness $E_N(R)-E_D(R)\to0$. Thus
+\[
+ N_N(R)-N_D(R)=\tfrac12 c_k|\partial M| R^k+o(R^k)
+\]
+even though neither count has a constant second coefficient.
+
+For $a=1$, and more generally whenever $\Lambda=0$, take the
+integers in Proposition~\ref{prop:digits}. We may choose $\eps$
+to align the constant in \eqref{digits} with the return phase.
+Indeed \eqref{period} gives $L_0=A_0+\eps A_1$ with $A_0>0$.
+The phase $\gamma$ is independent of small $\eps$, as proved above.
+For almost every $x=L_0/\eps$ we have
+$e^{2\pi i n_j x}\to\bar\gamma$ on a subsequence. Indeed, keep
+distinct $n_j$. For each nonzero integer $m$, orthogonality gives
+\[
+ \int_0^1\left|p^{-2}\sum_{j=1}^{p^2}e^{2\pi i m n_j x}\right|^2
+     \dd x=p^{-2}.
+\]
+Summability and
+trigonometric approximation give convergence of the empirical
+measures along these squares to Haar measure for almost every $x$,
+hence visits to every arc. By periodicity and change of variables
+this works for almost every sufficiently small positive $\eps$.
+With $\eps=A_0/(x-A_1)$ and $R_j=2\pi n_j/\eps$ on this subsequence,
+the bounded density in \eqref{mass} transfers the $L^2$ convergence
+of the signs to \eqref{lock}. Proposition~\ref{prop:sharp} gives
+\textup{(iii)} for both spectra together and the full interval of
+limit points. This completes the proof of Theorem~\ref{thm:balls}.
+
+\paragraph{An explicit choice for simultaneous clusters.}
+For a single example of \textup{(iii)}, without coupling it to
+the other balls, one can prescribe the phases explicitly.
+Set $b_n=n^2+3n$, $q_n=2^{-b_n}$ and $j_n=n\bmod 8$ in
+$\{0,\ldots,7\}$. Choose a large integer $J$ and prescribe
 \begin{equation}\label{coding}
- \frac{L_0}{\eps}=K+\sum_{n\ge1}2^{-b_n}\frac{j_n}{8}.
+ \frac{L_0}{\eps}=J+\sum_{n\ge1}2^{-b_n}\frac{j_n}{8}.
 \end{equation}
-Taking the integer $K$ sufficiently large determines a positive
-$\eps$ as small as desired. In $2^{b_N}L_0/\eps$, terms with
-$n<N$ are integers since the exponent gaps exceed three. The
-tail after $N$ tends to zero. Uniform digit alignment then gives
-\[
- e^{iR_N L(s)}\longrightarrow e^{2\pi i j/8}
- \quad\text{uniformly for }s\in C\text{ along }j_N=j.
-\]
-There are two reflections in each primitive circuit on $C$, hence
-$\gamma_D=\gamma_N$ almost everywhere there. Choose a phase of
-positive mass and $j$ so that the displayed limit is its inverse.
-All periodic mass comes from $C$ up to null sets. The two phase
-measures of Section~\ref{sec:comb} consequently have the same limit
-on this subsequence, charging $u=1$. Equation~\eqref{comb} gives
-\eqref{windows}. This assertion allows distinct eigenvalues in the
-windows.
-
-\subsection{Decay with positive periodic measure}
-
-Let
-\[
- r_n=\exp\big(-6n\sqrt{\log(n+1)}\big),\qquad
- q_n\text{ independent and uniform on }[r_n,2r_n].
-\]
-Since $r_{n+1}/r_n\le e^{-6\sqrt{\log 2}}<1/100$, every choice
-satisfies \eqref{separation}. The key balance is that $\log(1/r_n)$
-grows faster than $n$ but is $o(n\log n)$.
-
-Fix $0<\zeta<1$. For $t\in J_N=[1/r_N,1/r_{N+1}]$ and $j\le N$,
-the variable $tq_j$ is uniform on an interval of length $tr_j\ge1$.
-Its intersection with the $O(\eta)$ neighborhoods of $\pi\Z$ gives
-$\mathbb P\{|\sin(tq_j)|\le\eta\}\le C\eta$ for $0<\eta<1/2$.
-If the first $N$ factors of \eqref{product} have product of modulus
-greater than $\zeta/2$, then
-\[
- \sum_{j\le N}\sin^2(tq_j)\le 2\log(2/\zeta),
-\]
-by $1-u\le e^{-u}$. At least half the indices must satisfy
-$|\sin(tq_j)|\le(4\log(2/\zeta)/N)^{1/2}$. Independence and the
-union bound over subsets give a probability at most
-$2^N(C_\zeta/\sqrt N)^{N/2}$ for all large $N$.
-
-Every partial product has Lipschitz constant at most
-$D_*=2\sum_j r_j$. Use a deterministic net in $J_N$ of mesh at
-most $\zeta/(4D_*)$ with $O_\zeta(1+1/r_{N+1})$ points, including
-the endpoints. The logarithm of the bound for any net failure is
-at most $-\tfrac14N\log N+o(N\log N)$, so the probabilities are
-summable. By Borel--Cantelli, almost surely the product through $N$
-has modulus at most $\zeta$ throughout $J_N$ for all large $N$.
-The remaining factors have modulus at most one. Intersecting over
-$\zeta=1/j$, $j\ge2$, and using symmetry proves decay at both ends
-of the line. Fix any realization in this full-probability set.
-Lemma~\ref{lem:band}, \eqref{mass} and Theorem~\ref{thm:test} give
-both laws, completing the proof of Theorem~\ref{thm:balls}.
-
+At $R_N=2\pi\,2^{b_N}/\eps$ the digits through $N$ contribute
+integer multiples of $2\pi$ to $R_N\eps Y$, and terms with $n<N$
+in $2^{b_N}L_0/\eps$ are integers. Both tails are $O(2^{-2N})$
+since $q_{n+1}/q_n=2^{-2n-4}$. Thus \eqref{lock} holds with
+uniform convergence of the phases along the residue class
+$e^{2\pi i j_N/8}=\bar\gamma$. The passage from phase alignment to
+\eqref{windows} gives no prescribed rate of window contraction.
 
 \appendix
 \section{Localized perturbations of the metric}\label{sec:perturb}
@@ -1348,7 +1750,10 @@ diagonal and compactness away from it leave only finitely many
 intersections. The same reasoning gives separate arcs for any
 finite collection of distinct unoriented circuits, each arc missing
 all other circuits and the chosen section crossings. Shrink the
-arcs and choose disjoint tubes with these properties.
+arcs and choose disjoint tubes with these properties. In doing
+so take a smaller closed arc inside each embedded arc. Its positive
+distance from the rest of the circuit outside the larger arc
+ensures that the support of the variation is encountered only once.
 
 \paragraph{Control on an arc.}
 Use a conformal variation $e^{2sf}g$ in the selected tube. In Fermi
@@ -1366,8 +1771,11 @@ tangential forcing. Given any transverse Cauchy data at the far
 end, solve the homogeneous equation backward, multiply by a smooth
 time cutoff rising from zero to one within the arc, and apply the
 Jacobi operator to the product to obtain $w$. This realizes the
-desired position and velocity. Subsequent flight and reflected
-section maps are local diffeomorphisms by reversal. Thus the
+desired position and velocity. At the exit take a section normal
+to the reference geodesic. The transverse data are its full tangent
+coordinates since a change in crossing time adds only a flow
+direction. Subsequent flight and reflected section maps are local
+diffeomorphisms by reversal. Thus the
 displacement $Pz-z$ has derivative of rank $n_0=2d-2$ in the
 metric directions. For $p$ distinct unoriented circuits the joint
 rank is $pn_0$ by the separate tubes. For additive variations use
@@ -1426,8 +1834,10 @@ projection of the zero set to shift and tuple is closed by compactness
 of the parameter box. Its tuple fibers lie in a fixed compact box.
 Their volume is upper semicontinuous, by compactness and outer
 regularity. The set of shifts where this volume is at least $1/j$
-is closed and has empty interior by the small random shifts about
-any center just proved. These sets, over all boxes and $j$, cover
+is closed and has empty interior. Indeed the projection estimate
+in a chart with this specified nonzero minor applies to small random
+shifts about any center, whether or not other zeros in the chart
+are primitive. These sets, over all boxes and $j$, cover
 the bad shifts. This gives the residual assertion.
 \end{proof}
 
@@ -1448,12 +1858,17 @@ of analytic continuation.
 \section*{Finite checks}
 \addcontentsline{toc}{section}{Finite checks}
 The companion program checks the projected mirror contacts in
-Figure~\ref{fig:belt}, sample turning integrals and the Jacobi variation in Section~\ref{sec:analytic}, the signature in
+Figure~\ref{fig:belt}, sample turning integrals and the Jacobi
+variation in Section~\ref{sec:analytic}, the signature in
 \eqref{saddle}, the phase sums in \eqref{laplace} and the signs and
 weights in \eqref{comb}. It checks the Abel normalization on a
 hundred monomials by rational arithmetic and numerically recovers
 the base flight angle. Finite digit sums test the gap formula,
 the Fourier product and the phase choice for the common windows.
+It also checks finite gap inversion, cancellation of the common
+gap factors, simultaneous approximation and the effect of deleting
+large residues. A tent density with constant lattice periodization
+checks the sign and endpoints of \eqref{saw}.
 The finite checks do not establish the perturbation or wave propagation
 results, the limiting arguments or the probabilistic existence assertions.
 
@@ -1467,6 +1882,11 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 \small
 \setlength{\itemsep}{2pt plus 1pt minus 1pt}
 
+\bibitem{BKTZ}
+S.~Baker, H.~Koivusalo, S.~Troscheit and X.~Zhang,
+\doi{10.1112/jlms.70515}{On the Fourier transform of random Bernoulli convolutions},
+\emph{J. Lond. Math. Soc.} (2) \textbf{113} (2026), no.~4, e70515.
+
 \bibitem{Bluhm}
 C.~E.~Bluhm,
 \doi{10.1090/S0002-9939-00-05276-X}{Liouville numbers, Rajchman measures, and small Cantor sets},
@@ -1476,6 +1896,11 @@ C.~E.~Bluhm,
 J.~J.~Duistermaat and V.~W.~Guillemin,
 \doi{10.1007/BF01405172}{The spectrum of positive elliptic operators and periodic bicharacteristics},
 \emph{Invent. Math.} \textbf{29} (1975), no.~1, 39--79.
+
+\bibitem{FS}
+N.~Filonov and Yu.~Safarov,
+\doi{10.1007/s10688-010-0039-5}{Asymptotic estimates of the difference between the Dirichlet and Neumann counting functions},
+\emph{Funct. Anal. Appl.} \textbf{44} (2010), no.~4, 286--294.
 
 \bibitem{GM}
 V.~Guillemin and R.~Melrose,
